@@ -80,6 +80,26 @@
     color: var(--gold);
 }
 
+/* -- The workshop ------------------------------------------------------- */
+
+/* Its tools in a row along the bottom while a level is built. */
+.tool { anchor: bottom; y: calc(var(--u) * 5); width: calc(var(--u) * 14.5); height: calc(var(--u) * 6.5); border-radius: calc(var(--u) * 1.8); }
+.tool-label { width: calc(var(--u) * 14.5); height: calc(var(--u) * 6.5); font-size: calc(var(--u) * 2); line-height: calc(var(--u) * 6.5); letter-spacing: 1px; }
+.button.tool-0 { x: calc(var(--u) * -69.75); }
+.button.tool-1 { x: calc(var(--u) * -54.25); }
+.button.tool-2 { x: calc(var(--u) * -38.75); }
+.button.tool-3 { x: calc(var(--u) * -23.25); }
+.button.tool-4 { x: calc(var(--u) * -7.75); }
+.button.tool-5 { x: calc(var(--u) * 7.75); }
+.button.tool-6 { x: calc(var(--u) * 23.25); }
+.button.tool-7 { x: calc(var(--u) * 38.75); }
+.button.tool-8 { x: calc(var(--u) * 54.25); }
+.button.tool-9 { x: calc(var(--u) * 69.75); }
+.button.play-made { anchor: top-right; x: calc(var(--u) * -21); y: calc(var(--u) * -6.5); width: calc(var(--u) * 17); height: calc(var(--u) * 7.5); border-radius: calc(var(--u) * 2); }
+.play-made-label { width: calc(var(--u) * 17); height: calc(var(--u) * 7.5); font-size: calc(var(--u) * 3); line-height: calc(var(--u) * 7.5); letter-spacing: 3px; }
+.button.edit { anchor: top-left; x: calc(var(--u) * 27); y: calc(var(--u) * -6.5); width: calc(var(--u) * 12); }
+.edit-label { width: calc(var(--u) * 12); letter-spacing: 2px; }
+
 /* -- The card at the end ------------------------------------------------- */
 
 .done-card {
@@ -134,5 +154,21 @@
     .menu-label { width: 21vw; font-size: 3.3vw; letter-spacing: 1px; }
     .button.restart { x: -9vw; y: -8vw; }
     .restart-label { font-size: 5vw; }
+    .tool, .tool-label { width: 18vw; height: 8vw; }
+    .tool-label { font-size: 2.8vw; line-height: 8vw; letter-spacing: 0px; }
+    .button.tool-0 { x: -38vw; y: 16vw; }
+    .button.tool-1 { x: -19vw; y: 16vw; }
+    .button.tool-2 { x: 0vw; y: 16vw; }
+    .button.tool-3 { x: 19vw; y: 16vw; }
+    .button.tool-4 { x: 38vw; y: 16vw; }
+    .button.tool-5 { x: -38vw; y: 6vw; }
+    .button.tool-6 { x: -19vw; y: 6vw; }
+    .button.tool-7 { x: 0vw; y: 6vw; }
+    .button.tool-8 { x: 19vw; y: 6vw; }
+    .button.tool-9 { x: 38vw; y: 6vw; }
+    .button.play-made { x: -30vw; y: -8vw; width: 24vw; height: 13vw; }
+    .play-made-label { width: 24vw; height: 13vw; font-size: 4.4vw; line-height: 13vw; }
+    .button.edit { x: 36vw; y: -8vw; width: 18vw; }
+    .edit-label { width: 18vw; font-size: 3.3vw; }
 }
 

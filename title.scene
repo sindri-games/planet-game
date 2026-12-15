@@ -38801,6 +38801,117 @@
     }
    },
    "parent": "play-button"
+  },
+  {
+   "id": "make-button",
+   "name": "Make Button",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.9,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.3,
+     0.09,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.image": {
+     "texture": "textures/blue.png",
+     "layer": 110,
+     "anchor": "center",
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "draw": "sliced",
+     "border_scale": 0.0005277777777777778
+    },
+    "sindri.ui.button": {
+     "label": ""
+    },
+    "sindri.ui.layout": {
+     "direction": "row",
+     "spacing": 0.0,
+     "justify": "center",
+     "align": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "button",
+      "make"
+     ]
+    }
+   }
+  },
+  {
+   "id": "make-button-label",
+   "name": "Make Button Label",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.3,
+     0.09,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "MAKE A LEVEL",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.035,
+     "line_height": 0.042,
+     "anchor": "center",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      0.9
+     ],
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "button-label",
+      "make-label"
+     ]
+    }
+   },
+   "parent": "make-button"
   }
  ]
 }

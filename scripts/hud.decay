@@ -59,6 +59,8 @@ script Hud {
     @export let rush: number = 0.0;
     // Whether the level has several routes home, each with its own stars.
     @export let routes: bool = false;
+    // The workshop, where the player builds a level and plays it.
+    @export let workshop: bool = false;
     var hero: Entity = null;
     var saved: bool = false;
     var done_for: number = 0.0;
@@ -100,6 +102,8 @@ script Hud {
         Ui.set_text(el("Level Title"), this.label + "  " + this.title);
         Game.level = this.level;
         Game.routes = this.routes;
+        Game.workshop = this.workshop;
+        if this.workshop { Ui.set_text(el("Next Button Label"), "EDIT"); }
         Game.found = 0.0;
         if this.routes {
             for star in World.with_tag("star") {
@@ -140,6 +144,15 @@ script Hud {
             return;
         }
         if this.rush > 0.0 && count_down(dt) { return; }
+        if Game.editing {
+            // The builder has its own tools on screen.
+            World.set_active(el("Out Button"), false);
+            World.set_active(el("Out Button Label"), false);
+            World.set_active(el("Power Label"), false);
+            World.set_active(el("Stick Ring"), false);
+            World.set_active(el("Stick Knob"), false);
+            return;
+        }
         Ui.set_numbers(el("Star Count"), Game.stars, Game.total);
         Ui.set_number(el("Rocket Count"), Game.launches);
         var text = "";
@@ -218,6 +231,8 @@ script Hud {
 
     fn save() {
         this.saved = true;
+        // A level made in the workshop is not part of the campaign.
+        if this.workshop { return; }
         let key = "stars_" + this.level;
         var got = Game.stars;
         if this.routes { got = Game.found; }
@@ -231,7 +246,7 @@ script Hud {
     fn finished() {
         World.set_active(el("Done Panel"), true);
         var title = "HOME!";
-        if Game.stars >= Game.total { title = "HOME, WITH EVERY STAR!"; }
+        if Game.stars >= Game.total && Game.total > 0.0 { title = "HOME, WITH EVERY STAR!"; }
         if this.routes && Game.found >= Game.total { title = "EVERY ROUTE FOUND!"; }
         Ui.set_text(el("Done Title"), title);
         var rockets = Game.launches + " rockets";
@@ -246,6 +261,9 @@ script Hud {
                 Ui.set_text(el("Done Detail"), "All " + Game.total + " stars, " + rockets);
             }
         }
+        if this.workshop {
+            Ui.set_text(el("Done Detail"), "Your level works! " + rockets);
+        }
         if this.homecoming != null {
             Ui.set_text(el("Done Title"), "HOME AT LAST");
             Ui.set_text(el("Done Detail"), "Pip and friends made it home. " + Game.stars
@@ -253,6 +271,12 @@ script Hud {
         }
         if Input.just_pressed("N") || Input.just_pressed("Enter")
             || Ui.is_pressed(el("Next Button")) {
+            if this.workshop {
+                // Back to building it.
+                Save.set_flag("make_playing", false);
+                Scene.restart(Scene.current());
+                return;
+            }
             if this.level == FINALE || this.level == LEVEL_COUNT { leave("title.scene"); }
             else { leave(level_scene(stop_for(this.level) + 1.0)); }
             return;
@@ -333,6 +357,12 @@ script Title {
         if Input.just_pressed("Space") || Input.just_pressed("Enter")
             || Ui.is_pressed(World.find("Play Button")) {
             leave(level_scene(min(open, LEVEL_COUNT)));
+            return;
+        }
+        // The workshop, where the player makes a level of their own.
+        if Input.just_pressed("M") || Ui.is_pressed(World.find("Make Button")) {
+            Save.set_flag("make_playing", false);
+            leave("make.scene");
             return;
         }
         if this.pages > 1.0 {

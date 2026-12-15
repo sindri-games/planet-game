@@ -14,7 +14,7 @@ import random
 from pathlib import Path
 
 import flight
-from levels import BLUE, GREEN, GREY, HOME, ICE, LEVELS, ORANGE, PURPLE, TEAL, WORLD_LEVELS, WORLDS, rocks
+from levels import BLUE, GREEN, GREY, HOME, ICE, LEVELS, ORANGE, PURPLE, SUN, TEAL, WORLD_LEVELS, WORLDS, body, rocks
 from looks import paint, surface
 from scene import Scene, colour, image, panel, sprite, particles, script, shape, text, transform, ui_shape
 
@@ -746,7 +746,8 @@ def hud(s, n, level):
     s.add("hud", "Hud", hud=script("scripts/hud.decay", "Hud", level=float(n + 1),
                                     label=level["label"], title=level["title"],
                                     hint=level["hint"], rush=float(level.get("rush", 0)),
-                                    **({"routes": True} if level.get("routes") else {})))
+                                    **({"routes": True} if level.get("routes") else {}),
+                                    **({"workshop": True} if level.get("workshop") else {})))
     s.add("top-panel", "Top Panel", transform(0, 0.855, 0, 0.7, 0.21), classes=["top-card"],
           panel=panel("cabin", 110, .38),
           layout={"sindri.ui.layout": {"direction": "column", "spacing": 0.0,
@@ -1050,7 +1051,8 @@ def level_scene(n, level):
         wormhole(s, i, pair)
     if level.get("shark"):
         space_shark(s, *level["shark"])
-    stars, flights = solve(n, level)
+    # The workshop's level is the player's to make: there is nothing to solve.
+    stars, flights = ([], []) if level.get("workshop") else solve(n, level)
     for i, w in enumerate(level["walk_stars"]):
         # A star stays put, so it never sits on a world that moves.
         assert not bodies[w[0]].get("slide"), f"level {n + 1}: walk star {i} on a sliding world"
@@ -1257,6 +1259,50 @@ def title_scene():
     galaxy_map(s, rng)
     s.button("play-button", "Play Button", 0, -0.76, 0.4, 0.14, "PLAY", size=0.07,
              classes=["primary", "play"])
+    s.button("make-button", "Make Button", 0, -0.9, 0.3, 0.09, "MAKE A LEVEL", size=0.035,
+             classes=["make"])
+    return s
+
+
+# The workshop's set of parts, in the slots scripts/make.decay counts on:
+# six worlds, two heavy worlds, two suns, then home; and six launchers.
+WORKSHOP = dict(
+    id=0, label="", title="Workshop", workshop=True,
+    hint="Build a level, then PLAY it",
+    bodies=[body(-24 + 9 * i, 14, 2.0, look) for i, look in
+            enumerate([GREEN, BLUE, ORANGE, TEAL, GREY, GREEN])]
+    + [body(-20 + 14 * i, -2, 2.6, PURPLE, density=2.5) for i in range(2)]
+    + [body(12 + 12 * i, -2, 2.0, SUN, density=3.0, sun=True) for i in range(2)]
+    + [body(0, -16, 2.0, HOME)],
+    start=(0, 90),
+    home=10,
+    launchers=[dict(body=0, deg=30 + 50 * j, power=6.5, min_power=3.0, max_power=11.0)
+               for j in range(6)],
+    walk_stars=[], space_stars=[], solution=[],
+    theme=WORLD_LEVELS[-1][3],
+)
+
+
+def workshop_scene():
+    """The workshop: the parts of a level, and the tools to put them where
+    the player likes (scripts/make.decay)."""
+    s, _ = level_scene(99, WORKSHOP)
+    s.name = "Workshop"
+    s.add("maker", "Maker", brain=script("scripts/make.decay", "Maker"))
+    s.add("pick-ring", "Pick Ring", transform(0, 0, 0.6, 1, 1),
+          look=shape("ellipse", (1.0, 0.86, 0.3, 0.06), (1.0, 0.86, 0.3, 0.95), 0.04, layer=9))
+    tools = [("add-world", "Add World", "+ WORLD"), ("add-heavy", "Add Heavy", "+ HEAVY"),
+             ("add-sun", "Add Sun", "+ SUN"), ("add-home", "Add Home", "+ HOME"),
+             ("add-pad", "Add Pad", "+ LAUNCHER"), ("bigger", "Bigger", "BIGGER"),
+             ("smaller", "Smaller", "SMALLER"), ("remove", "Remove", "REMOVE"),
+             ("zoom-in", "Zoom In", "ZOOM +"), ("zoom-out", "Zoom Out", "ZOOM -")]
+    for i, (tid, name, label) in enumerate(tools):
+        s.button(tid, name, -0.45 + 0.1 * i, -0.9, 0.09, 0.07, label, size=0.022,
+                 classes=["tool", f"tool-{i}"])
+    s.button("play-made", "Play Made", 0.46, 0.75, 0.14, 0.1, "PLAY", size=0.04,
+             classes=["primary", "play-made"])
+    s.button("edit-button", "Edit Button", -0.3, 0.9, 0.14, 0.1, "EDIT", size=0.035,
+             classes=["corner", "edit"])
     return s
 
 
@@ -1349,6 +1395,7 @@ def crossed(n, runs, k):
 
 def main():
     title_scene().write(ROOT / "title.scene")
+    workshop_scene().write(ROOT / "make.scene")
     tests = ["# Written by tools/level.py: each level finished with every star.", ""]
     for level in sorted(LEVELS, key=lambda level: level["id"]):
         level = with_thrust(level)
