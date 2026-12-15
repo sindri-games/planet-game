@@ -15,8 +15,8 @@ from pathlib import Path
 
 import flight
 from levels import BLUE, GREEN, GREY, HOME, ICE, LEVELS, ORANGE, PURPLE, TEAL, WORLD_LEVELS, WORLDS, rocks
-from looks import paint
-from scene import Scene, colour, particles, script, shape, text, transform, ui_shape
+from looks import paint, surface
+from scene import Scene, colour, image, panel, sprite, particles, script, shape, text, transform, ui_shape
 
 ROOT = Path(__file__).resolve().parent.parent
 HALF_HEIGHT = 0.45
@@ -36,35 +36,17 @@ def environment(s, space=(0.05, 0.04, 0.12)):
     }})
 
 
-def sky(s, rng, x0, y0, x1, y1, count, theme=None):
-    """The far sky: stars, a few soft nebulae, distant galaxies and a passing comet,
-    in the colours of the level's world."""
-    theme = theme or WORLD_LEVELS[0][3]
-    for i in range(3):
-        x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
-        hue = rng.choice(theme["nebulae"])
-        # Many faint layers, largest first, so its edge fades rather than stops.
-        for j in range(7):
-            k = rng.uniform(4, 10) * (1 - j * 0.09)
-            s.add(f"nebula-{i}-{j}", "Nebula",
-                  transform(x + rng.uniform(-2.5, 2.5), y + rng.uniform(-1.5, 1.5), -1.2, k,
-                            k * rng.uniform(0.45, 0.75), rng.uniform(0, 3)),
-                  look=shape("ellipse", (*hue, 0.016), layer=0, blend="add"))
-    for i in range(2):
-        x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
-        tilt = rng.uniform(0, 3)
-        gid = s.add(f"galaxy-{i}", "Galaxy", transform(x, y, -1.1, 1, 1, tilt))
-        for j, (w, h, a) in enumerate([(3.2, 1.0, 0.07), (2.0, 0.6, 0.12), (0.6, 0.35, 0.5)]):
-            s.add(f"galaxy-{i}-{j}", "Galaxy Glow", transform(0, 0, 0, w, h), parent=gid,
-                  look=shape("ellipse", (*theme["galaxies"], a), layer=0, blend="add"))
-    for i in range(count):
-        x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
-        size = rng.choice([0.06, 0.08, 0.1, 0.14])
-        glow = rng.uniform(0.45, 1.0)
-        s.add(f"sky-{i}", "Sky Star", transform(x, y, -1.0, size, size),
-              look=shape("ellipse", (glow, glow, min(1.0, glow + 0.1)), layer=0))
-    # A comet drifts across now and then, its tail streaming behind it.
+def starfield(theme, offset):
+    return sprite("dot", -1, "sky", [*theme["nebulae"][0], offset])
+
+
+def sky(s, rng, x0, y0, x1, y1, theme=None):
+    """The title supplies a separate backdrop for each world page."""
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    if theme:
+        size = max(x1 - x0, y1 - y0) * 7
+        s.add("deep-sky", "Deep Sky", transform(cx, cy, -2, size, size),
+              look=starfield(theme, round(rng.uniform(0, 120), 3)))
     comet = s.add("comet", "Comet", transform(x0, rng.uniform(y0, y1), -0.9, 0.35, 0.35),
                   look=shape("ellipse", (0.85, 0.95, 1.0), layer=0),
                   drift=script("scripts/world.decay", "Comet", speed=round(rng.uniform(1.2, 2.0), 2),
@@ -76,15 +58,6 @@ def sky(s, rng, x0, y0, x1, y1, count, theme=None):
                                  layer=0, glow=True))
 
 
-def star_points():
-    pts = []
-    for k in range(10):
-        a = math.pi / 2 + k * math.pi / 5
-        d = 0.5 if k % 2 == 0 else 0.22
-        pts.append([round(math.cos(a) * d, 4), round(math.sin(a) * d, 4)])
-    return pts
-
-
 def star(s, id, x, y):
     s.add(f"{id}-sparkle", "Star Sparkle", transform(x, y, 0.0),
           sparkle=particles("textures/spark.png", rate=2.5, max_alive=6, lifetime=0.8,
@@ -92,8 +65,7 @@ def star(s, id, x, y):
                             colors=((1.0, 0.95, 0.6, 1.0), (1.0, 0.85, 0.3, 0.0)),
                             shape_kind="circle", shape_size=(0.7, 0.7), layer=6, glow=True))
     s.add(id, "Star", transform(x, y, 0.0, 0.62, 0.62), tags=["star"],
-          look=shape("polygon", (1.0, 0.86, 0.25), (1.0, 0.98, 0.75), 0.08,
-                     layer=6, points=star_points()),
+          look=sprite("star", 6),
           spin=script("scripts/world.decay", "Spinner"))
 
 
@@ -157,13 +129,15 @@ def clock(s, id, x, y):
 
 
 def planet(s, rng, pid, name, b, tags, body_script, parent=None):
-    """A planet, with its air, spots and grass as children so a moon carries them."""
+    """A planet, with its air and surface features as children so a moon carries them."""
     x, y = flight.body_pos(b, 0.0)
-    r, fill, stroke = b["r"], b["fill"], b["stroke"]
-    parts = {"look": shape("ellipse", fill, stroke, 0.05, layer=2)}
+    r = b["r"]
+    parts = {}
     if b.get("hollow"):
         # Dim inside, so what is in there shows.
         parts["look"] = shape("ellipse", (0.0, 0.0, 0.0, 0.35), (0, 0, 0, 0), 0.0, layer=1)
+    else:
+        parts["look"] = surface(b, rng)
     if body_script:
         parts["body"] = body_script
     s.add(pid, name, transform(x, y, 0.0, 2 * r, 2 * r), parent=parent, tags=tags, **parts)
@@ -639,27 +613,8 @@ def star_height(w):
 
 def rocket_look(s, prefix, parent, size, lift=0.55):
     """A small white rocket, nose up, its base `lift` above the parent's origin."""
-    k = size
-    s.add(f"{prefix}-fins", "Rocket Fins", transform(0, (lift - 0.3) * k, 0, 0.9 * k, 0.45 * k),
-          parent=parent, look=shape("polygon", (0.85, 0.2, 0.3), (0.3, 0.05, 0.1), 0.06,
-                                   layer=8, count=3.0))
-    s.add(f"{prefix}-body", "Rocket Body", transform(0, lift * k, 0, 0.5 * k, 1.2 * k),
-          parent=parent, look=shape("ellipse", (0.94, 0.94, 0.98), (0.3, 0.32, 0.45), 0.06,
-                                   layer=9))
-    s.add(f"{prefix}-window", "Rocket Window",
-          transform(0, (lift + 0.2) * k, 0, 0.24 * k, 0.24 * k),
-          parent=parent, look=shape("ellipse", (0.35, 0.8, 1.0), (0.3, 0.32, 0.45), 0.15,
-                                   layer=10))
-
-
-def rock_points(rng):
-    """A lumpy outline round a unit circle."""
-    pts = []
-    for k in range(9):
-        a = k / 9 * math.tau
-        d = 0.5 * rng.uniform(0.85, 1.12)
-        pts.append([round(math.cos(a) * d, 4), round(math.sin(a) * d, 4)])
-    return pts
+    s.add(f"{prefix}-body", "Rocket Body", transform(0, lift * size, 0, .91 * size, 1.31 * size),
+          parent=parent, look=sprite("rocket", 9))
 
 
 def space_shark(s, x, y):
@@ -705,12 +660,9 @@ def asteroids(s, rng, level):
         ox, oy, radius, speed, phase = rock["orbit"]
         x, y = flight.rock_pos(rock, 0.0)
         k = 2 * rock["size"]
-        grey = rng.uniform(0.5, 0.62)
         rid = f"rock-{i}"
         s.add(rid, "Rock", transform(x, y, 0.0, k, k, rng.uniform(0, math.tau)), tags=["rock"],
-              look=shape("polygon", (grey, grey * 0.94, grey * 0.9),
-                         (grey * 0.45, grey * 0.42, grey * 0.4), 0.08,
-                         layer=6, points=rock_points(rng)),
+              look=sprite("rock", 6),
               brain=script("scripts/game.decay", "Rock", size=rock["size"], orbit_x=float(ox),
                            ghost_name=f"Rock Ghost {i}" if speed else "",
                            orbit_y=float(oy), orbit_radius=float(radius),
@@ -719,13 +671,6 @@ def asteroids(s, rng, level):
         if speed:
             s.add(f"{rid}-ghost", f"Rock Ghost {i}", transform(x, y, 0.3, k, k), tags=["ghost"],
                   look=ghost_look())
-        for j in range(2):
-            a = rng.uniform(0, math.tau)
-            d = rng.uniform(0.1, 0.25)
-            c = rng.uniform(0.14, 0.22)
-            s.add(f"{rid}-crater-{j}", "Rock Crater",
-                  transform(math.cos(a) * d, math.sin(a) * d, 0.0, c, c), parent=rid,
-                  look=shape("ellipse", (grey * 0.75, grey * 0.72, grey * 0.7), layer=6))
 
 
 def hero(s, b, deg, level):
@@ -735,7 +680,7 @@ def hero(s, b, deg, level):
           brain=script("scripts/hero.decay", "Hero", min_x=min_x, min_y=min_y,
                        max_x=max_x, max_y=max_y))
     look = s.add("hero-look", "Hero Look", transform(0, 0, 0), parent="hero")
-    astronaut(s, "hero", look, (0.97, 0.97, 1.0), (1.0, 0.4, 0.5))
+    astronaut(s, "hero", look)
     # Dust kicked up at Pip's feet on a jump or a landing.
     s.add("hero-dust", "Hero Dust", transform(0, -0.4, 0), parent="hero",
           dust=particles(playing=False, rate=0.0, lifetime=0.5, speed=1.2, spread=120,
@@ -745,38 +690,17 @@ def hero(s, b, deg, level):
     battery_look(s, s.add("hero-battery", "Hero Battery", transform(-0.42, 0.05, 0, 0.8, 0.8),
                           parent=look), layer=10)
     buddy = s.add("hero-buddy", "Hero Buddy", transform(-0.75, -0.08, 0, 0.75, 0.75), parent=look)
-    astronaut(s, "hero-buddy", buddy, FRIEND, (0.4, 0.9, 1.0), layer=7)
+    astronaut(s, "hero-buddy", buddy, "friend", layer=7)
 
 
-# A stranded astronaut's suit.
-FRIEND = (1.0, 0.7, 0.3)
-
-
-def astronaut(s, prefix, parent, suit, antenna, layer=11):
-    """Pip, or a friend: a pack, a suit, a visor and an antenna."""
-    s.add(f"{prefix}-pack", "Astronaut Pack", transform(-0.26, 0.0, 0, 0.22, 0.5), parent=parent,
-          look=shape("rect", (0.55, 0.6, 0.75), (0.12, 0.12, 0.2), 0.1,
-                     layer=layer, corner_radius=0.3))
-    s.add(f"{prefix}-body", "Astronaut Body", transform(0, -0.08, 0, 0.5, 0.62), parent=parent,
-          look=shape("rect", suit, (0.12, 0.12, 0.2), 0.08, layer=layer + 1, corner_radius=0.45))
-    s.add(f"{prefix}-visor", "Astronaut Visor", transform(0.1, 0.07, 0, 0.32, 0.22),
-          parent=parent, look=shape("ellipse", (0.2, 0.75, 0.95), (0.12, 0.12, 0.2), 0.12,
-                                    layer=layer + 2))
-    s.add(f"{prefix}-antenna", "Astronaut Antenna", transform(-0.1, 0.36, 0, 0.12, 0.12),
-          parent=parent, look=shape("ellipse", antenna, layer=layer + 2))
+def astronaut(s, prefix, parent, art="pip", layer=11):
+    s.add(f"{prefix}-body", "Astronaut Body", transform(0, .064, 0, .68, 1.04),
+          parent=parent, look=sprite(art, layer + 1))
 
 
 def battery_look(s, parent, layer=6):
-    """A glowing power cell, standing on end."""
-    s.add(f"{parent}-glow", "Battery Glow", transform(0, 0, 0, 0.7, 0.8), parent=parent,
-          look=shape("ellipse", (0.6, 1.0, 0.4, 0.25), layer=layer, blend="add"))
-    s.add(f"{parent}-cell", "Battery Cell", transform(0, 0, 0, 0.26, 0.42), parent=parent,
-          look=shape("rect", (0.45, 0.85, 0.35), (0.1, 0.25, 0.1), 0.1, layer=layer,
-                     corner_radius=0.2))
-    s.add(f"{parent}-cap", "Battery Cap", transform(0, 0.25, 0, 0.12, 0.08), parent=parent,
-          look=shape("rect", (0.85, 0.85, 0.9), layer=layer))
-    s.add(f"{parent}-bolt", "Battery Bolt", transform(0, 0, 0, 0.12, 0.2), parent=parent,
-          look=shape("polygon", (1.0, 0.95, 0.4), layer=layer, count=3.0))
+    s.add(f"{parent}-cell", "Battery Cell", transform(0, .04, 0, .39, .60),
+          parent=parent, look=sprite("battery", layer))
 
 
 def hud(s, n, level):
@@ -788,7 +712,7 @@ def hud(s, n, level):
                                     label=level["label"], title=level["title"],
                                     hint=level["hint"], rush=float(level.get("rush", 0))))
     s.add("top-panel", "Top Panel", transform(0, 0.855, 0, 0.7, 0.21), classes=["top-card"],
-          panel=ui_shape((0.05, 0.04, 0.14, 0.75), radius=0.25),
+          panel=panel("cabin", 110, .38),
           layout={"sindri.ui.layout": {"direction": "column", "spacing": 0.0,
                                        "justify": "center", "align": "center"}})
     s.add("level-title", "Level Title", transform(0, 0, 0, 0.66, 0.07), parent="top-panel",
@@ -797,10 +721,13 @@ def hud(s, n, level):
           classes=["stat-row"], panel=ui_shape((0, 0, 0, 0)),
           layout={"sindri.ui.layout": {"direction": "row", "spacing": 0.0,
                                        "justify": "center", "align": "center"}})
+    s.add("star-icon", "Star Icon", parent="stat-row", classes=["stat-icon"], art=image("star"))
     s.add("star-count", "Star Count", transform(0, 0, 0, 0.3, 0.06), parent="stat-row",
-          classes=["stat", "stars"], label=text("STARS {}/{}", 0.045, (1.0, 0.86, 0.3)))
+          classes=["stat", "stars"], label=text("{}/{}", 0.045, (1.0, 0.86, 0.3)))
+    s.add("rocket-icon", "Rocket Icon", parent="stat-row", classes=["stat-icon", "rocket-icon"],
+          art=image("rocket"))
     s.add("rocket-count", "Rocket Count", transform(0, 0, 0, 0.3, 0.06), parent="stat-row",
-          classes=["stat", "rockets"], label=text("ROCKETS {}", 0.045, (0.7, 0.95, 0.9)))
+          classes=["stat", "rockets"], label=text("× {}", 0.045, (0.7, 0.95, 0.9)))
     s.add("message", "Message", transform(0, 0.62, 0, 1.6, 0.07), classes=["message"],
           label=text("", 0.042, (1.0, 1.0, 1.0)))
     s.add("clock-label", "Clock Label", transform(0, 0.71, 0, 0.8, 0.07), classes=["clock"],
@@ -832,7 +759,7 @@ def hud(s, n, level):
     if level.get("homecoming"):
         done_classes.append("homecoming-card")
     s.add("done-back", "Done Back", transform(0, 0.13, 0, 1.1, 0.5), parent="done-panel",
-          classes=done_classes, panel=ui_shape((0.05, 0.04, 0.14, 0.9), layer=130, radius=0.12),
+          classes=done_classes, panel=panel("cabin", 130, .58),
           layout={"sindri.ui.layout": {"direction": "column", "spacing": 0.03,
                                        "justify": "center", "align": "center"}})
     s.add("done-title", "Done Title", transform(0, 0, 0, 1.0, 0.09), parent="done-back",
@@ -845,7 +772,7 @@ def hud(s, n, level):
                                        "justify": "center", "align": "center"}})
     for id, name, x, label, kind in [("retry-button", "Retry Button", -0.2, "RETRY", "secondary"),
                                      ("next-button", "Next Button", 0.2, "NEXT", "primary")]:
-        s.button(id, name, 0, 0, 0.32, 0.12, label, size=0.05, fill=(1.0, 1.0, 1.0, 0.18),
+        s.button(id, name, 0, 0, 0.32, 0.12, label, size=0.05,
                  classes=[kind, "done-button"], parent="done-actions", layer=132)
 
     # The pause card, over a dimmed level: the same card as the end's, with a
@@ -855,7 +782,7 @@ def hud(s, n, level):
           classes=["scrim"], panel=ui_shape((0.02, 0.02, 0.08, 0.6), layer=125, radius=0.0))
     s.add("pause-back", "Pause Back", transform(0, 0.13, 0, 1.2, 0.5), parent="pause-panel",
           classes=["done-card", "pause-card"],
-          panel=ui_shape((0.05, 0.04, 0.14, 0.9), layer=130, radius=0.12),
+          panel=panel("cabin", 130, .58),
           layout={"sindri.ui.layout": {"direction": "column", "spacing": 0.03,
                                        "justify": "center", "align": "center"}})
     s.add("pause-title", "Pause Title", transform(0, 0, 0, 1.0, 0.09), parent="pause-back",
@@ -869,7 +796,7 @@ def hud(s, n, level):
     for id, name, label, kind in [("levels-button", "Levels Button", "LEVELS", "secondary"),
                                   ("again-button", "Again Button", "RESTART", "secondary"),
                                   ("resume-button", "Resume Button", "RESUME", "primary")]:
-        s.button(id, name, 0, 0, 0.32, 0.12, label, size=0.05, fill=(1.0, 1.0, 1.0, 0.18),
+        s.button(id, name, 0, 0, 0.32, 0.12, label, size=0.05,
                  classes=[kind, "done-button"], parent="pause-actions", layer=132)
 
 
@@ -926,19 +853,16 @@ def level_scene(n, level):
                         # Tall levels leave room above and below for the interface.
                         overview_size=round(max(max_x - min_x + 3.0,
                                                 (max_y - min_y) * 1.3 + 2.0), 3)))
-    sky(s, rng, min_x - 16, min_y - 16, max_x + 16, max_y + 16, 220, level["theme"])
+    sky(s, rng, min_x - 16, min_y - 16, max_x + 16, max_y + 16, level["theme"])
 
     if level.get("homecoming"):
         home = bodies[level["home"]]
         party = s.add("homecoming", "Homecoming", transform(home["x"], home["y"], 0))
-        for name, angle, suit, antenna in [
-            ("pip", 112, (0.97, 0.97, 1.0), (1.0, 0.4, 0.5)),
-            ("friend", 68, FRIEND, (0.4, 0.9, 1.0)),
-        ]:
+        for name, angle in [("pip", 112), ("friend", 68)]:
             (x, y), turn = on_surface(dict(home, x=0, y=0), angle, 0.43)
             guest = s.add(f"homecoming-{name}", name, transform(x, y, 0, 1, 1, turn),
                           parent=party)
-            astronaut(s, f"homecoming-{name}", guest, suit, antenna)
+            astronaut(s, f"homecoming-{name}", guest, name)
 
     for i, b in enumerate(bodies):
         pid = f"planet-{i}"
@@ -1070,7 +994,7 @@ def level_scene(n, level):
         (x, y), turn = on_surface(bodies[bi], deg, HALF_HEIGHT)
         friend = s.add(f"friend-{i}", "Stranded Friend", transform(x, y, 0.0, 1.0, 1.0, turn),
                        tags=["friend"])
-        astronaut(s, f"friend-{i}", friend, FRIEND, (0.4, 0.9, 1.0))
+        astronaut(s, f"friend-{i}", friend, "friend")
         s.add(f"friend-{i}-help", "Help Sign", transform(0.0, 0.85, 0, 0.3, 0.3), parent=friend,
               look=shape("ellipse", (1.0, 0.86, 0.3, 0.8), layer=14),
               spin=script("scripts/world.decay", "Spinner", speed=0.0))
@@ -1135,10 +1059,9 @@ def level_scene(n, level):
 
 
 # The map is a page a world, each with its own scenery, turned with the
-# arrows. A page's stops wind along a path, five to a row, in a column narrow
+# arrows. A page's stops wind along a path, up to four to a row, in a column narrow
 # enough for a phone held upright.
-ROW = 5
-STEP_X, STEP_Y, TOP = 0.19, 0.17, 0.31
+STEP_X, STEP_Y = 0.21, 0.17
 
 # Each world's scenery: a big world underfoot and a few others in the sky.
 # (look, x, y, r)
@@ -1172,11 +1095,14 @@ SCENERY = [
 assert len(SCENERY) == len(WORLDS)
 
 
-def stop_spot(i):
-    row, col = divmod(i, ROW)
-    if row % 2:     # every other row runs right to left
-        col = ROW - 1 - col
-    return (col - (ROW - 1) / 2) * STEP_X, TOP - row * STEP_Y
+def stop_spot(i, count):
+    # Balance shorter pages around the same centre as the full 4x4 route.
+    columns = min(4, math.ceil(math.sqrt(count)))
+    rows = math.ceil(count / columns)
+    row, col = divmod(i, columns)
+    if row % 2:
+        col = columns - 1 - col
+    return (col - (columns - 1) / 2) * STEP_X, .045 + ((rows - 1) / 2 - row) * STEP_Y
 
 
 def galaxy_map(s, rng):
@@ -1189,19 +1115,19 @@ def galaxy_map(s, rng):
         s.add(page, f"Page {k + 1}", transform(0, 0, 0),
               brain=script("scripts/hud.decay", "MapPage", first=float(first), last=float(last)))
         # The world's own colour of space behind its page.
-        space = WORLD_LEVELS[k][3]["space"]
-        s.add(f"{page}-space", f"Page {k + 1} Space", transform(0, 0, -2.0, 60, 60), parent=page,
-              look=shape("rect", space, layer=-1))
+        s.add(f"{page}-space", f"Page {k + 1} Space", transform(0, 0, -2.0, 90, 90), parent=page,
+              look=starfield(WORLD_LEVELS[k][3], k * 6.3))
         for j, ((fill, stroke, style), x, y, r) in enumerate(SCENERY[k]):
             b = dict(x=x, y=y, r=r, fill=fill, stroke=stroke, style=style, sun=style == "sun")
-            planet(s, rng, f"{page}-world-{j}", f"Page {k + 1} World {j}", b, [], None, parent=page)
+            horizon = script("scripts/world.decay", "MapHorizon", radius=r) if j == 0 else None
+            planet(s, rng, f"{page}-world-{j}", f"Page {k + 1} World {j}", b, [], horizon, parent=page)
         s.add(f"{page}-number", f"Page {k + 1} Number", transform(0, 0.53, 0), parent=page,
               classes=["world-number"],
               label=text(f"WORLD {k + 1}", 0.028, (1, 1, 1, 0.6), layer=121))
         s.add(f"{page}-name", f"Page {k + 1} Name", transform(0, 0.46, 0), parent=page,
               classes=["world-name"],
               label=text(name.upper(), 0.06, (*rgb, 1.0), layer=121))
-        spots = [stop_spot(i) for i in range(last - first + 1)]
+        spots = [stop_spot(i, last - first + 1) for i in range(last - first + 1)]
         for i in range(len(spots) - 1):
             (x0, y0), (x1, y1) = spots[i], spots[i + 1]
             w, h = max(abs(x1 - x0), 0.02), max(abs(y1 - y0), 0.02)
@@ -1214,17 +1140,17 @@ def galaxy_map(s, rng):
                   classes=["stop-here"],
                   panel=ui_shape((1.0, 0.86, 0.3, 0.95), layer=106, radius=0.5))
             s.add(lid, lname, transform(x, y, 0, 0.125, 0.125), parent=page, classes=["stop"],
-                  panel=ui_shape((*[c * 0.3 for c in rgb], 1.0), layer=108, radius=0.5),
+                  panel=ui_shape((*[c * 0.32 for c in rgb], 1.0), layer=108, radius=0.5),
                   button={"sindri.ui.button": {"label": ""}})
-            s.add(f"{lid}-number", f"{lname} Number", transform(x, y + 0.013, 0), parent=page,
+            s.add(f"{lid}-number", f"{lname} Number", transform(x, y + 0.006, 0), parent=page,
                   classes=["stop-number"],
                   label=text(str(n - first + 1), 0.048, (*rgb, 1.0), layer=121))
-            s.add(f"{lid}-stars", f"{lname} Stars", transform(x, y - 0.033, 0), parent=page,
+            s.add(f"{lid}-stars", f"{lname} Stars", transform(x, y - 0.039, 0), parent=page,
                   classes=["stop-stars"],
                   label=text("", 0.022, (1.0, 0.86, 0.3), layer=121))
             s.add(f"{lid}-lock", f"{lname} Lock", transform(x, y, 0, 0.125, 0.125), parent=page,
                   classes=["stop-lock"],
-                  panel=ui_shape((0.04, 0.03, 0.1, 0.72), layer=122, radius=0.5))
+                  panel=ui_shape((0.025, 0.06, 0.19, 0.78), layer=116, radius=0.5))
             s.add(f"{lid}-info", f"{lname} Info", transform(0, -0.33, 0), parent=page,
                   classes=["stop-info"],
                   label=text(f"{LEVELS[n - 1]['label']}  {LEVELS[n - 1]['title']}", 0.045,
@@ -1251,15 +1177,19 @@ def title_scene():
     s.add("camera", "Camera", transform(0, 0, 10.0),
           cam={"sindri.camera": {"projection": "orthographic", "vertical_size": 12.0,
                                  "near": 0.1, "far": 100.0, "fit": "shorter"}})
-    sky(s, rng, -14, -10, 14, 10, 120)
+    sky(s, rng, -14, -10, 14, 10)
     s.add("title-logic", "Title", logic=script("scripts/hud.decay", "Title"))
     s.add("title-text", "Title Text", transform(0, 0.78, 0), classes=["logo"],
-          label=text("TINY WORLDS", 0.13, (1.0, 0.86, 0.3)))
+          logo=image("logo"))
     s.add("subtitle", "Subtitle", transform(0, 0.67, 0), classes=["tagline"],
           label=text("Launch Pip from world to world, all the way home", 0.036, (1, 1, 1, 0.9)))
+    # Large free-floating versions of the playable art bookend the route.
+    for art, side in [("pip", -1), ("rocket", 1)]:
+        s.add(f"drift-{art}", f"Map {art}", transform(6*side, 0, .5, 1.45, 2.15),
+              look=sprite(art, 6), motion=script("scripts/world.decay", "MapFloat", side=float(side)))
     galaxy_map(s, rng)
     s.button("play-button", "Play Button", 0, -0.76, 0.4, 0.14, "PLAY", size=0.07,
-             fill=(1.0, 0.86, 0.3, 0.35), classes=["primary", "play"])
+             classes=["primary", "play"])
     return s
 
 

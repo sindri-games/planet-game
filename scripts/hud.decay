@@ -322,6 +322,7 @@ script Title {
             let done = Save.flag("done_" + id, false);
             Ui.set_disabled(World.find(name), locked);
             World.set_active(World.find(name + " Lock"), locked);
+            Ui.set_class(World.find(name + " Number"), "locked", locked);
             World.set_active(World.find(name + " Here"), level == open && !done);
             World.set_active(World.find(name + " Info"), level == shown);
             var stars = "";
