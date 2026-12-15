@@ -8,7 +8,7 @@ script Launcher {
     // A launcher that cannot turn always throws straight up from its pad.
     @export let turns: bool = true;
     // Where it stands on its planet, in degrees: 0 is the planet's right, 90 its top.
-    @export let deg: number = 90.0;
+    @export var deg: number = 90.0;
     @export let rocket_name: String = "";
     @export let arrow_name: String = "";
     // A dead launcher needs a battery before it will launch.
@@ -133,12 +133,12 @@ const ROAM_LEAST: number = 18.0;
 script Follow {
     @export let walk_size: number = 12.0;
     @export let homecoming: bool = false;
-    @export let overview_x: number = 0.0;
-    @export let overview_y: number = 0.0;
-    @export let overview_size: number = 20.0;
+    @export var overview_x: number = 0.0;
+    @export var overview_y: number = 0.0;
+    @export var overview_size: number = 20.0;
     // On a level bigger than this the camera does not pull back to show it
     // all while aiming or flying: it frames Pip and the shot instead.
-    @export let roam_size: number = 0.0;
+    @export var roam_size: number = 0.0;
     var hero: Entity = null;
     var woke: bool = false;
     var home: Entity = null;
@@ -157,6 +157,8 @@ script Follow {
     fn update(dt: number) {
         // Pip may not have started on the first frame.
         if !this.woke { this.woke = true; return; }
+        // The workshop's builder moves the camera while a level is built.
+        if Game.editing { return; }
         // The level is shown whole for a moment before closing in on Pip.
         this.clock += dt;
         var x = this.hero.transform.position.x;

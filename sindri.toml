@@ -75,6 +75,7 @@ scenes = [
   "level-69.scene",
   "level-70.scene",
   "level-71.scene",
+  "make.scene",
 ]
 
 # The font's licence travels with the game, and the sounds scripts play by

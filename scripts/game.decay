@@ -22,6 +22,10 @@ state Game {
     var level: number = 0.0;
     var routes: bool = false;
     var found: number = 0.0;
+    // In the workshop: whether the player is building the level rather than
+    // playing it. Nothing moves and Pip waits while they build.
+    var workshop: bool = false;
+    var editing: bool = false;
 }
 
 // The name a star is remembered by: its level and where it floats.

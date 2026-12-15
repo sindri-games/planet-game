@@ -67,6 +67,13 @@
 }
 .play-label { width: 31vh; height: 9vh; font-size: 4.4vh; line-height: 9vh; letter-spacing: 6px; }
 
+/* The way into the workshop, quieter than PLAY. */
+.button.make {
+    anchor: bottom; x: 0; y: 4vh;
+    width: 24vh; height: 5.5vh; border-radius: 2.75vh;
+}
+.make-label { width: 24vh; height: 5.5vh; font-size: 2.2vh; line-height: 5.5vh; letter-spacing: 3px; }
+
 @media (orientation: portrait) {
     .logo { width: 88vw; height: 20.3vw; y: -9vh; }
     .tagline { y: -17vh; width: 96vw; font-size: 3.35vw; line-height: 4.4vw; letter-spacing: 0px; }

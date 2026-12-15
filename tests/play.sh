@@ -94,6 +94,11 @@ run "jump for the battery" level-32.scene \
 run "left behind" level-34.scene \
     "wait:0.3 place:hero=2.413,0.425 wait:0.4 key:Space wait:0.2 wait:1.067 key:Space wait:1.10 place:hero=8.770,3.614 wait:0.4 key:Space wait:0.2 hold:A wait:0.3333 release:A wait:3.883 key:Space wait:1.6 expect:falls=1 expect:won=0 shot"
 
+# The workshop: add a world, drag it, give it a launcher, play the level,
+# fly home, and go back to building it.
+run "workshop" make.scene \
+    "wait:0.5 shot click:add-world wait:0.2 move:480,270 down move:520,300 move:560,330 move:600,380 up wait:0.2 click:add-pad wait:0.2 expect:editing=1 click:play-made wait:2.0 expect:editing=0 hold:D wait:0.2 release:D wait:0.3 key:Space wait:0.5 key:Space wait:3.5 expect:won=1 key:N wait:1.0 expect:editing=1"
+
 # A rocket that lands on a button world rings it and comes back to its pad.
 run "button" level-28.scene \
     "wait:0.3 place:hero=0.000,2.650 wait:0.4 key:Space wait:0.2 expect:aim-end-land.y>3 expect:aim-end-fail.y=0 key:Space wait:1.5 expect:falls=1 expect:launches=1 expect:won=0 wait:1.5 shot"

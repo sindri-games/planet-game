@@ -1,0 +1,456 @@
+// The workshop: the player builds a level of their own, then plays it.
+//
+// Its worlds, heavy worlds, suns, home and launchers are a fixed set made
+// with the scene (tools/level.py's `workshop_scene`). Those not in use wait
+// far away, where their pull is too weak to matter. The level is kept on the
+// device. Building and playing are the same scene: PLAY saves the level and
+// starts the scene afresh to play it, EDIT starts it afresh to build again.
+
+// Where unused worlds and launchers wait.
+const PARK: number = 9000.0;
+// The slots, in order: ordinary worlds, heavy worlds, suns, then home.
+const WORLD_SLOTS: number = 6.0;
+const HEAVY_SLOTS: number = 2.0;
+const SUN_SLOTS: number = 2.0;
+const SLOTS: number = 11.0;
+const PAD_SLOTS: number = 6.0;
+const SMALLEST: number = 1.0;
+const BIGGEST: number = 4.5;
+// How far a press may wander and still count as a tap, in screen units.
+const TAP_SLOP: number = 0.03;
+
+// The name of a slot's planet in the scene.
+fn slot_name(k: number) -> String {
+    if k < WORLD_SLOTS + HEAVY_SLOTS { return "Planet " + k; }
+    if k < SLOTS - 1.0 { return "Sun " + k; }
+    return "Home";
+}
+
+script Maker {
+    var bodies: List<Entity> = [];
+    var pads: List<Entity> = [];
+    var hero: Entity = null;
+    var camera: Entity = null;
+    var ring: Entity = null;
+    var message: Entity = null;
+    var tools: List<Entity> = [];
+    var edit_button: Entity = null;
+    // The invisible right half that launches: off while building, so a
+    // press there moves things instead.
+    var tap_zone: Entity = null;
+    var woke: number = 0.0;
+    // What is picked: a planet, and maybe one of its launchers.
+    var picked: Entity = null;
+    var picked_pad: Entity = null;
+    // What a held press is doing: 0 nothing, 1 moving a planet, 2 turning a
+    // launcher round its planet, 3 looking round.
+    var drag: number = 0.0;
+    var grab: Vec2 = Vec2(0.0, 0.0);
+    var last: Vec2 = Vec2(0.0, 0.0);
+    var moved: number = 0.0;
+    var view: Vec2 = Vec2(7.0, 0.0);
+    var zoom: number = 30.0;
+    var note: String = "";
+    var note_time: number = 0.0;
+
+    fn start() {
+        for i in 0..SLOTS {
+            this.bodies.push(World.find(slot_name(i * 1.0)));
+        }
+        for j in 0..PAD_SLOTS {
+            this.pads.push(World.find("Launcher " + (j * 1.0)));
+        }
+        this.hero = World.find("Hero");
+        this.camera = World.find("Camera");
+        this.ring = World.find("Pick Ring");
+        this.message = World.find("Message");
+        this.edit_button = World.find("Edit Button");
+        this.tap_zone = World.find("Tap Zone");
+        for name in ["Add World", "Add Heavy", "Add Sun", "Add Home", "Add Pad", "Bigger",
+            "Smaller", "Remove", "Zoom In", "Zoom Out", "Play Made"] {
+            this.tools.push(World.find(name));
+        }
+        Game.editing = !Save.flag("make_playing", false);
+    }
+
+    fn update(dt: number) {
+        // Everything else has started by the second frame.
+        this.woke += 1.0;
+        if this.woke == 2.0 { lay_out(); }
+        if this.woke < 2.0 { return; }
+        for tool in this.tools { World.set_active(tool, Game.editing); }
+        World.set_active(this.edit_button, !Game.editing);
+        World.set_active(this.tap_zone, !Game.editing);
+        if !Game.editing {
+            World.set_active(this.ring, false);
+            if Ui.is_pressed(this.edit_button) {
+                Save.set_flag("make_playing", false);
+                Scene.restart(Scene.current());
+            }
+            return;
+        }
+        if Game.paused { return; }
+        building(dt);
+        show_pick();
+        place_hero();
+        this.camera.transform.position.x = this.view.x;
+        this.camera.transform.position.y = this.view.y;
+        this.camera.transform.rotation_z = 0.0;
+        Camera.orthographic_size(this.camera, this.zoom);
+        this.note_time = max(0.0, this.note_time - dt);
+        var text = "Drag worlds to move them, and a launcher round its world. Drag space to look round";
+        if this.note_time > 0.0 { text = this.note; }
+        Ui.set_text(this.message, text);
+    }
+
+    // ---- Building -------------------------------------------------------
+
+    fn building(dt: number) {
+        if Ui.is_pressed(World.find("Add World")) { add(0.0, WORLD_SLOTS, 2.0, "worlds"); }
+        if Ui.is_pressed(World.find("Add Heavy")) {
+            add(WORLD_SLOTS, WORLD_SLOTS + HEAVY_SLOTS, 2.6, "heavy worlds");
+        }
+        if Ui.is_pressed(World.find("Add Sun")) {
+            add(WORLD_SLOTS + HEAVY_SLOTS, SLOTS - 1.0, 2.0, "suns");
+        }
+        if Ui.is_pressed(World.find("Add Home")) {
+            if in_use(this.bodies[10]) {
+                say("There is only one home. It is picked: drag it where you like");
+                pick(this.bodies[10], null);
+            } else {
+                add(SLOTS - 1.0, SLOTS, 2.0, "homes");
+            }
+        }
+        if Ui.is_pressed(World.find("Add Pad")) { add_pad(); }
+        if Ui.is_pressed(World.find("Bigger")) { grow(0.25); }
+        if Ui.is_pressed(World.find("Smaller")) { grow(-0.25); }
+        if Ui.is_pressed(World.find("Remove")) { remove(); }
+        if Ui.is_pressed(World.find("Zoom In")) { this.zoom = max(14.0, this.zoom * 0.8); }
+        if Ui.is_pressed(World.find("Zoom Out")) { this.zoom = min(90.0, this.zoom * 1.25); }
+        if Ui.is_pressed(World.find("Play Made")) { play(); return; }
+
+        let o = Pointer.overlay;
+        if Pointer.just_pressed("Left") && !Pointer.over_ui {
+            let w = world_at(o);
+            this.moved = 0.0;
+            this.last = o;
+            this.drag = 3.0;
+            let pad = pad_at(w);
+            if pad != null {
+                pick(Launcher.on(pad).planet, pad);
+                this.drag = 2.0;
+            } else {
+                let b = body_at(w);
+                if b != null {
+                    pick(b, null);
+                    this.drag = 1.0;
+                    this.grab = Vec2(b.transform.position.x - w.x, b.transform.position.y - w.y);
+                }
+            }
+        }
+        if this.drag > 0.0 && Pointer.is_down("Left") {
+            this.moved += o.distance(this.last);
+            let w = world_at(o);
+            if this.drag == 1.0 {
+                this.picked.transform.position.x = w.x + this.grab.x;
+                this.picked.transform.position.y = w.y + this.grab.y;
+                settle_pads(this.picked);
+            } else if this.drag == 2.0 {
+                let c = this.picked.transform.position;
+                Launcher.on(this.picked_pad).deg = atan2(w.y - c.y, w.x - c.x) * 180.0 / PI;
+                place_pad(this.picked_pad);
+            } else {
+                // Looking round: the world under the thumb stays under it.
+                let half = half_height();
+                this.view = this.view - (o - this.last) * half;
+            }
+            this.last = o;
+        }
+        if this.drag > 0.0 && !Pointer.is_down("Left") {
+            // A tap on empty space puts down what was picked.
+            if this.drag == 3.0 && this.moved < TAP_SLOP { pick(null, null); }
+            this.drag = 0.0;
+            keep();
+        }
+    }
+
+    fn add(from: number, to: number, radius: number, what: String) {
+        for i in 0..SLOTS {
+            let k = i * 1.0;
+            if k >= from && k < to && !in_use(this.bodies[k]) {
+                let b = this.bodies[k];
+                b.transform.position.x = this.view.x;
+                b.transform.position.y = this.view.y;
+                b.transform.scale.x = radius * 2.0;
+                b.transform.scale.y = radius * 2.0;
+                pick(b, null);
+                keep();
+                return;
+            }
+        }
+        say("No more " + what + " to add");
+    }
+
+    fn add_pad() {
+        if this.picked == null { say("Pick a world first, then add a launcher to it"); return; }
+        if Body.on(this.picked).sun { say("A launcher would burn on a sun"); return; }
+        for pad in this.pads {
+            if !in_use(pad) {
+                Launcher.on(pad).planet = this.picked;
+                Launcher.on(pad).deg = 90.0;
+                place_pad(pad);
+                pick(this.picked, pad);
+                keep();
+                return;
+            }
+        }
+        say("No more launchers to add");
+    }
+
+    fn grow(by: number) {
+        if this.picked == null { say("Pick a world to make it bigger or smaller"); return; }
+        let r = clamp(body_radius(this.picked) + by, SMALLEST, BIGGEST);
+        this.picked.transform.scale.x = r * 2.0;
+        this.picked.transform.scale.y = r * 2.0;
+        settle_pads(this.picked);
+        keep();
+    }
+
+    fn remove() {
+        if this.picked_pad != null {
+            park_pad(this.picked_pad);
+        } else if this.picked != null {
+            for pad in this.pads {
+                if in_use(pad) && Launcher.on(pad).planet == this.picked { park_pad(pad); }
+            }
+            park(this.picked);
+        } else {
+            say("Pick a world or a launcher to remove it");
+            return;
+        }
+        pick(null, null);
+        keep();
+    }
+
+    fn play() {
+        if !in_use(this.bodies[10]) { say("Add a home to fly to first"); return; }
+        if start_pad() == null { say("Add a launcher first: Pip starts beside the first one"); return; }
+        keep();
+        Save.set_flag("make_playing", true);
+        Scene.restart(Scene.current());
+    }
+
+    fn pick(b: Entity, pad: Entity) {
+        this.picked = b;
+        this.picked_pad = pad;
+    }
+
+    fn say(text: String) {
+        this.note = text;
+        this.note_time = 3.0;
+    }
+
+    fn show_pick() {
+        World.set_active(this.ring, this.picked != null);
+        if this.picked == null { return; }
+        var at = this.picked.transform.position;
+        var size = body_radius(this.picked) * 2.0 + 0.8;
+        if this.picked_pad != null {
+            at = this.picked_pad.transform.position;
+            size = 1.6;
+        }
+        this.ring.transform.position.x = at.x;
+        this.ring.transform.position.y = at.y;
+        this.ring.transform.scale.x = size;
+        this.ring.transform.scale.y = size;
+    }
+
+    // ---- Where things are ------------------------------------------------
+
+    fn half_height() -> number {
+        // The camera's size is its shorter side; one screen unit is half
+        // the screen's height.
+        let a = Viewport.aspect;
+        if a < 1.0 { return this.zoom / 2.0 / a; }
+        return this.zoom / 2.0;
+    }
+
+    fn world_at(o: Vec2) -> Vec2 {
+        return this.view + o * half_height();
+    }
+
+    fn body_at(w: Vec2) -> Entity {
+        for b in this.bodies {
+            if in_use(b) && w.distance(Vec2(b.transform.position.x, b.transform.position.y))
+                < body_radius(b) + 0.4 {
+                return b;
+            }
+        }
+        return null;
+    }
+
+    fn pad_at(w: Vec2) -> Entity {
+        for pad in this.pads {
+            if in_use(pad) && w.distance(Vec2(pad.transform.position.x, pad.transform.position.y)) < 0.9 {
+                return pad;
+            }
+        }
+        return null;
+    }
+
+    fn in_use(e: Entity) -> bool {
+        return e.transform.position.x < PARK * 0.5;
+    }
+
+    fn park(b: Entity) {
+        b.transform.position.x = PARK + b.transform.scale.x * 7.0;
+        b.transform.position.y = PARK;
+    }
+
+    fn park_pad(pad: Entity) {
+        pad.transform.position.x = PARK;
+        pad.transform.position.y = -PARK - Launcher.on(pad).deg;
+    }
+
+    fn place_pad(pad: Entity) {
+        let planet = Launcher.on(pad).planet;
+        let a = Launcher.on(pad).deg * PI / 180.0;
+        let r = body_radius(planet) + 0.05;
+        pad.transform.position.x = planet.transform.position.x + cos(a) * r;
+        pad.transform.position.y = planet.transform.position.y + sin(a) * r;
+        pad.transform.rotation_z = a - PI * 0.5;
+    }
+
+    fn settle_pads(planet: Entity) {
+        for pad in this.pads {
+            if in_use(pad) && Launcher.on(pad).planet == planet { place_pad(pad); }
+        }
+    }
+
+    // Pip starts beside the first launcher.
+    fn start_pad() -> Entity {
+        for pad in this.pads {
+            if in_use(pad) { return pad; }
+        }
+        return null;
+    }
+
+    fn place_hero() {
+        let pad = start_pad();
+        if pad == null {
+            this.hero.transform.position.x = PARK;
+            return;
+        }
+        let planet = Launcher.on(pad).planet;
+        let r = body_radius(planet);
+        let a = Launcher.on(pad).deg * PI / 180.0 + 1.3 / r;
+        let at = Vec2(planet.transform.position.x + cos(a) * (r + 0.45),
+            planet.transform.position.y + sin(a) * (r + 0.45));
+        this.hero.transform.position.x = at.x;
+        this.hero.transform.position.y = at.y;
+        this.hero.transform.rotation_z = a - PI * 0.5;
+        // Put down, not riding a world: the worlds were just moved.
+        let pip = Hero.on(this.hero);
+        pip.placed = at;
+        pip.home = null;
+        pip.grounded = false;
+        pip.vel = Vec2(0.0, 0.0);
+    }
+
+    // ---- Keeping it ---------------------------------------------------------
+
+    fn keep() {
+        Save.set_flag("make_kept", true);
+        for i in 0..SLOTS {
+            let k = i * 1.0;
+            let b = this.bodies[k];
+            Save.set_flag("make_on_" + k, in_use(b));
+            Save.set_number("make_x_" + k, b.transform.position.x);
+            Save.set_number("make_y_" + k, b.transform.position.y);
+            Save.set_number("make_r_" + k, body_radius(b));
+        }
+        for j in 0..PAD_SLOTS {
+            let n = j * 1.0;
+            let pad = this.pads[n];
+            Save.set_flag("make_pad_on_" + n, in_use(pad));
+            Save.set_number("make_pad_deg_" + n, Launcher.on(pad).deg);
+            for i in 0..SLOTS {
+                if Launcher.on(pad).planet == this.bodies[i * 1.0] {
+                    Save.set_number("make_pad_on_body_" + n, i * 1.0);
+                }
+            }
+        }
+    }
+
+    // Sets the level out as it was kept, or a first one to start from.
+    fn lay_out() {
+        let kept = Save.flag("make_kept", false);
+        for i in 0..SLOTS {
+            let k = i * 1.0;
+            let b = this.bodies[k];
+            var on = Save.flag("make_on_" + k, false);
+            var x = Save.number("make_x_" + k, 0.0);
+            var y = Save.number("make_y_" + k, 0.0);
+            var r = Save.number("make_r_" + k, 2.0);
+            if !kept {
+                // A start world and a home, to show how it goes.
+                on = k == 0.0 || k == SLOTS - 1.0;
+                if k == SLOTS - 1.0 { x = 14.0; y = 3.0; }
+            }
+            b.transform.scale.x = r * 2.0;
+            b.transform.scale.y = r * 2.0;
+            if on {
+                b.transform.position.x = x;
+                b.transform.position.y = y;
+            } else {
+                park(b);
+            }
+        }
+        for j in 0..PAD_SLOTS {
+            let n = j * 1.0;
+            let pad = this.pads[n];
+            var on = Save.flag("make_pad_on_" + n, false);
+            var deg = Save.number("make_pad_deg_" + n, 30.0);
+            let slot = Save.number("make_pad_on_body_" + n, 0.0);
+            if !kept { on = n == 0.0; deg = 30.0; }
+            Launcher.on(pad).deg = deg;
+            Launcher.on(pad).planet = this.bodies[slot];
+            if on && in_use(this.bodies[slot]) { place_pad(pad); } else { park_pad(pad); }
+        }
+        place_hero();
+        frame_level();
+        if !Game.editing {
+            Hero.on(this.hero).message = "Your own level: get Pip home. EDIT to change it";
+            Hero.on(this.hero).message_time = 4.0;
+        }
+    }
+
+    // Tells Pip how far a rocket may go before it is lost, and the camera
+    // what to show when playing.
+    fn frame_level() {
+        var lo = Vec2(1000000.0, 1000000.0);
+        var hi = Vec2(-1000000.0, -1000000.0);
+        for b in this.bodies {
+            if in_use(b) {
+                let r = body_radius(b);
+                lo = Vec2(min(lo.x, b.transform.position.x - r), min(lo.y, b.transform.position.y - r));
+                hi = Vec2(max(hi.x, b.transform.position.x + r), max(hi.y, b.transform.position.y + r));
+            }
+        }
+        if lo.x > hi.x { return; }
+        let hero = Hero.on(this.hero);
+        hero.min_x = lo.x;
+        hero.min_y = lo.y;
+        hero.max_x = hi.x;
+        hero.max_y = hi.y;
+        let follow = Follow.on(this.camera);
+        follow.overview_x = (lo.x + hi.x) / 2.0;
+        follow.overview_y = (lo.y + hi.y) / 2.0;
+        follow.overview_size = max(hi.x - lo.x + 3.0, (hi.y - lo.y) * 1.3 + 2.0);
+        follow.roam_size = 26.0;
+        this.view = Vec2(follow.overview_x, follow.overview_y);
+        this.zoom = clamp(follow.overview_size, 20.0, 60.0);
+        this.camera.transform.position.x = follow.overview_x;
+        this.camera.transform.position.y = follow.overview_y;
+    }
+}

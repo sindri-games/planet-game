@@ -237,6 +237,23 @@ best stars and opens once the one before is done; the next one to play wears
 a gold ring. Point at a stop to see its name. Turn the page with the arrows,
 or Left and Right, once there is more than one world.
 
+## The workshop
+
+MAKE A LEVEL, on the title screen, opens the workshop, where you build a
+level of your own and play it. Add worlds, heavy worlds, suns and a home from
+the toolbar; drag a world to move it, and tap one to pick it so BIGGER,
+SMALLER, + LAUNCHER and REMOVE work on it. Drag a launcher round its world to
+turn it, and drag empty space to look round (ZOOM + and - change how much
+shows). Pip starts beside the first launcher. PLAY tries the level, with the
+same flight, stick and power as everywhere else; EDIT goes back to building
+it. The level is kept on the device, one at a time.
+
+The workshop is one scene, `make.scene`, written by `tools/level.py` with a
+fixed set of parts (six worlds, two heavy worlds, two suns, a home and six
+launchers). Those not in use wait far away. `scripts/make.decay` moves them
+about, keeps the level with `Save`, and tells Pip and the camera where the
+level's edges are.
+
 ## Controls
 
 | | Keyboard | Touch |
@@ -345,6 +362,7 @@ flight. If you change a constant, change it in
   suns and orbiting moons) and `Rock` (asteroids in belts).
 - `scripts/world.decay`: launchers, switches, the camera (it follows Pip while walking and
   shows the whole level while aiming or flying), and spinning stars.
+- `scripts/make.decay`: the workshop's builder.
 - `scripts/hud.decay`: the level's interface, saved progress, and the title's
   galaxy map.
 - `tests/play.sh`: headless runs through `sindri play run`: the title, walking,
