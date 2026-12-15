@@ -447,6 +447,9 @@ script Hero {
         // as the aim starts straight up.
         Launcher.on(pad).strength = Launcher.on(pad).power;
         this.thumb = Vec2(0.0, 0.0);
+        this.mode = Mode.Aim;
+        Launcher.on(pad).aiming = true;
+        World.set_active(this.look, false);
         if this.touched {
             if this.recall != null && Launcher.on(pad).turns {
                 say("Ringed stars return your rocket to the pad", 3.0);
@@ -457,9 +460,6 @@ script Hero {
             }
             return;
         }
-        this.mode = Mode.Aim;
-        Launcher.on(pad).aiming = true;
-        World.set_active(this.look, false);
         if this.recall != null && Launcher.on(pad).turns {
             say("Ringed stars return your rocket to the pad", 3.0);
         } else if !Launcher.on(pad).turns && adjustable(pad) {
