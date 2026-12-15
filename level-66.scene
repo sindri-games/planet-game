@@ -30,7 +30,7 @@
    "transform_3d": {
     "position": [
      8.8,
-     3.8,
+     2.175,
      10.0
     ],
     "rotation": [
@@ -65,7 +65,7 @@
      "script": "Follow",
      "properties": {
       "overview_x": 8.8,
-      "overview_y": 3.8,
+      "overview_y": 2.175,
       "overview_size": 24.6
      }
     }
@@ -77,7 +77,7 @@
    "transform_3d": {
     "position": [
      8.8,
-     3.8,
+     2.175,
      -2
     ],
     "rotation": [
@@ -118,7 +118,7 @@
    "transform_3d": {
     "position": [
      -18.0,
-     23.9356,
+     23.8116,
      -0.9
     ],
     "rotation": [
@@ -157,7 +157,7 @@
      "properties": {
       "speed": 1.91,
       "centre_x": 8.8,
-      "centre_y": 3.8,
+      "centre_y": 2.18,
       "span": 32.16,
       "heading": -0.341
      }
@@ -1070,6 +1070,1148 @@
    "parent": "planet-2"
   },
   {
+   "id": "planet-3-track-0",
+   "name": "Track",
+   "transform_3d": {
+    "position": [
+     5.0,
+     0.0,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.22,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.55
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1,
+     "corner_radius": 0.5
+    }
+   }
+  },
+  {
+   "id": "planet-3-track-1",
+   "name": "Track",
+   "transform_3d": {
+    "position": [
+     5.0,
+     -0.5,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.22,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.55
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1,
+     "corner_radius": 0.5
+    }
+   }
+  },
+  {
+   "id": "planet-3-track-2",
+   "name": "Track",
+   "transform_3d": {
+    "position": [
+     5.0,
+     -1.0,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.22,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.55
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1,
+     "corner_radius": 0.5
+    }
+   }
+  },
+  {
+   "id": "planet-3-track-3",
+   "name": "Track",
+   "transform_3d": {
+    "position": [
+     5.0,
+     -1.5,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.22,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.55
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1,
+     "corner_radius": 0.5
+    }
+   }
+  },
+  {
+   "id": "planet-3-track-4",
+   "name": "Track",
+   "transform_3d": {
+    "position": [
+     5.0,
+     -2.0,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.22,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.55
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1,
+     "corner_radius": 0.5
+    }
+   }
+  },
+  {
+   "id": "planet-3-track-5",
+   "name": "Track",
+   "transform_3d": {
+    "position": [
+     5.0,
+     -2.5,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.22,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.55
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1,
+     "corner_radius": 0.5
+    }
+   }
+  },
+  {
+   "id": "planet-3-track-6",
+   "name": "Track",
+   "transform_3d": {
+    "position": [
+     5.0,
+     -3.0,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.22,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.55
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1,
+     "corner_radius": 0.5
+    }
+   }
+  },
+  {
+   "id": "planet-3-track-7",
+   "name": "Track",
+   "transform_3d": {
+    "position": [
+     5.0,
+     -3.5,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.22,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.55
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1,
+     "corner_radius": 0.5
+    }
+   }
+  },
+  {
+   "id": "planet-3-track-8",
+   "name": "Track",
+   "transform_3d": {
+    "position": [
+     5.0,
+     -4.0,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.22,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.55
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1,
+     "corner_radius": 0.5
+    }
+   }
+  },
+  {
+   "id": "planet-3-end-0",
+   "name": "Track End",
+   "transform_3d": {
+    "position": [
+     5,
+     0,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2.8,
+     2.8,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.5
+     ],
+     "stroke_width": 0.025,
+     "layer": 1
+    }
+   }
+  },
+  {
+   "id": "planet-3-end-1",
+   "name": "Track End",
+   "transform_3d": {
+    "position": [
+     5,
+     -4,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2.8,
+     2.8,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.5
+     ],
+     "stroke_width": 0.025,
+     "layer": 1
+    }
+   }
+  },
+  {
+   "id": "planet-3",
+   "name": "Planet 3",
+   "transform_3d": {
+    "position": [
+     5,
+     0,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2.5,
+     2.5,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/moon.png",
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/globe.wgsl",
+     "shader_params": [
+      7,
+      31.0366,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/game.decay",
+     "script": "Body",
+     "properties": {
+      "density": 0.0,
+      "sun": false,
+      "home": false,
+      "hollow": false,
+      "door": 0.0,
+      "door_width": 50.0,
+      "ice": false,
+      "hole": false,
+      "bouncy": false,
+      "spin": 0.0,
+      "starts_off": false,
+      "field_name": "",
+      "slides": true,
+      "slide_x": 5.0,
+      "slide_y": -4.0,
+      "swing": 0.0,
+      "recoil": false
+     }
+    },
+    "sindri.tags": {
+     "tags": [
+      "planet"
+     ]
+    }
+   }
+  },
+  {
+   "id": "planet-3-atmosphere-1",
+   "name": "Planet 3 Atmosphere",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2,
+     2,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/dot.png",
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/halo.wgsl",
+     "shader_params": [
+      0.3844,
+      0.3844,
+      0.49,
+      0
+     ]
+    }
+   },
+   "parent": "planet-3"
+  },
+  {
+   "id": "planet-4-track-0",
+   "name": "Track",
+   "transform_3d": {
+    "position": [
+     8.0,
+     7.0,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.22,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.55
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1,
+     "corner_radius": 0.5
+    }
+   }
+  },
+  {
+   "id": "planet-4-track-1",
+   "name": "Track",
+   "transform_3d": {
+    "position": [
+     8.0,
+     6.5,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.22,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.55
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1,
+     "corner_radius": 0.5
+    }
+   }
+  },
+  {
+   "id": "planet-4-track-2",
+   "name": "Track",
+   "transform_3d": {
+    "position": [
+     8.0,
+     6.0,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.22,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.55
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1,
+     "corner_radius": 0.5
+    }
+   }
+  },
+  {
+   "id": "planet-4-track-3",
+   "name": "Track",
+   "transform_3d": {
+    "position": [
+     8.0,
+     5.5,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.22,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.55
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1,
+     "corner_radius": 0.5
+    }
+   }
+  },
+  {
+   "id": "planet-4-track-4",
+   "name": "Track",
+   "transform_3d": {
+    "position": [
+     8.0,
+     5.0,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.22,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.55
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1,
+     "corner_radius": 0.5
+    }
+   }
+  },
+  {
+   "id": "planet-4-track-5",
+   "name": "Track",
+   "transform_3d": {
+    "position": [
+     8.0,
+     4.5,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.22,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.55
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1,
+     "corner_radius": 0.5
+    }
+   }
+  },
+  {
+   "id": "planet-4-track-6",
+   "name": "Track",
+   "transform_3d": {
+    "position": [
+     8.0,
+     4.0,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.22,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.55
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1,
+     "corner_radius": 0.5
+    }
+   }
+  },
+  {
+   "id": "planet-4-track-7",
+   "name": "Track",
+   "transform_3d": {
+    "position": [
+     8.0,
+     3.5,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.22,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.55
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1,
+     "corner_radius": 0.5
+    }
+   }
+  },
+  {
+   "id": "planet-4-track-8",
+   "name": "Track",
+   "transform_3d": {
+    "position": [
+     8.0,
+     3.0,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.22,
+     0.07,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.55
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 1,
+     "corner_radius": 0.5
+    }
+   }
+  },
+  {
+   "id": "planet-4-end-0",
+   "name": "Track End",
+   "transform_3d": {
+    "position": [
+     8,
+     7,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2.9,
+     2.9,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.5
+     ],
+     "stroke_width": 0.025,
+     "layer": 1
+    }
+   }
+  },
+  {
+   "id": "planet-4-end-1",
+   "name": "Track End",
+   "transform_3d": {
+    "position": [
+     8,
+     3,
+     -0.5
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2.9,
+     2.9,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke": [
+      1.0,
+      0.6038,
+      0.1005,
+      0.5
+     ],
+     "stroke_width": 0.025,
+     "layer": 1
+    }
+   }
+  },
+  {
+   "id": "planet-4",
+   "name": "Planet 4",
+   "transform_3d": {
+    "position": [
+     8,
+     7,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2.6,
+     2.6,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/moon.png",
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/globe.wgsl",
+     "shader_params": [
+      7,
+      12.9332,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/game.decay",
+     "script": "Body",
+     "properties": {
+      "density": 0.0,
+      "sun": false,
+      "home": false,
+      "hollow": false,
+      "door": 0.0,
+      "door_width": 50.0,
+      "ice": false,
+      "hole": false,
+      "bouncy": false,
+      "spin": 0.0,
+      "starts_off": false,
+      "field_name": "",
+      "slides": true,
+      "slide_x": 8.0,
+      "slide_y": 3.0,
+      "swing": 0.0,
+      "recoil": false
+     }
+    },
+    "sindri.tags": {
+     "tags": [
+      "planet"
+     ]
+    }
+   }
+  },
+  {
+   "id": "planet-4-atmosphere-1",
+   "name": "Planet 4 Atmosphere",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2,
+     2,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/dot.png",
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/halo.wgsl",
+     "shader_params": [
+      0.3844,
+      0.3844,
+      0.49,
+      0
+     ]
+    }
+   },
+   "parent": "planet-4"
+  },
+  {
    "id": "launcher-0",
    "name": "Launcher 0",
    "transform_3d": {
@@ -1326,6 +2468,346 @@
    "parent": "launcher-0-rocket"
   },
   {
+   "id": "switch-0",
+   "name": "Switch 0",
+   "transform_3d": {
+    "position": [
+     1.025,
+     1.7754,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.258819,
+     0.965926
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/world.decay",
+     "script": "Switch",
+     "properties": {
+      "deg": 60.0,
+      "moves": true,
+      "also_name": "Planet 4",
+      "button": false,
+      "cap_name": "",
+      "target_name": "Planet 3",
+      "on_name": "Switch 0 On",
+      "off_name": "Switch 0 Off"
+     }
+    },
+    "sindri.tags": {
+     "tags": [
+      "switch"
+     ]
+    }
+   }
+  },
+  {
+   "id": "switch-0-post",
+   "name": "Switch Post",
+   "transform_3d": {
+    "position": [
+     0,
+     0.3,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.12,
+     0.6,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      0.5225,
+      0.5705,
+      0.6921,
+      1.0
+     ],
+     "stroke": [
+      0.0331,
+      0.0331,
+      0.0732,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 5,
+     "corner_radius": 0.3
+    }
+   },
+   "parent": "switch-0"
+  },
+  {
+   "id": "switch-0-on",
+   "name": "Switch 0 On",
+   "transform_3d": {
+    "position": [
+     0,
+     0.68,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.32,
+     0.32,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      1.0
+     ],
+     "stroke": [
+      0.0331,
+      0.0331,
+      0.0732,
+      1.0
+     ],
+     "stroke_width": 0.1,
+     "layer": 6
+    }
+   },
+   "parent": "switch-0"
+  },
+  {
+   "id": "switch-0-off",
+   "name": "Switch 0 Off",
+   "transform_3d": {
+    "position": [
+     0,
+     0.68,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.32,
+     0.32,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.5225,
+      0.1706,
+      1.0,
+      1.0
+     ],
+     "stroke": [
+      0.0331,
+      0.0331,
+      0.0732,
+      1.0
+     ],
+     "stroke_width": 0.1,
+     "layer": 6
+    }
+   },
+   "parent": "switch-0"
+  },
+  {
+   "id": "switch-1",
+   "name": "Switch 1",
+   "transform_3d": {
+    "position": [
+     -1.8579,
+     -0.8664,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.843391,
+     0.5373
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/world.decay",
+     "script": "Switch",
+     "properties": {
+      "deg": 205.0,
+      "moves": true,
+      "also_name": "",
+      "button": false,
+      "cap_name": "",
+      "target_name": "Planet 4",
+      "on_name": "Switch 1 On",
+      "off_name": "Switch 1 Off"
+     }
+    },
+    "sindri.tags": {
+     "tags": [
+      "switch"
+     ]
+    }
+   }
+  },
+  {
+   "id": "switch-1-post",
+   "name": "Switch Post",
+   "transform_3d": {
+    "position": [
+     0,
+     0.3,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.12,
+     0.6,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "rect",
+     "fill": [
+      0.5225,
+      0.5705,
+      0.6921,
+      1.0
+     ],
+     "stroke": [
+      0.0331,
+      0.0331,
+      0.0732,
+      1.0
+     ],
+     "stroke_width": 0.08,
+     "layer": 5,
+     "corner_radius": 0.3
+    }
+   },
+   "parent": "switch-1"
+  },
+  {
+   "id": "switch-1-on",
+   "name": "Switch 1 On",
+   "transform_3d": {
+    "position": [
+     0,
+     0.68,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.32,
+     0.32,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      1.0,
+      0.6038,
+      0.1005,
+      1.0
+     ],
+     "stroke": [
+      0.0331,
+      0.0331,
+      0.0732,
+      1.0
+     ],
+     "stroke_width": 0.1,
+     "layer": 6
+    }
+   },
+   "parent": "switch-1"
+  },
+  {
+   "id": "switch-1-off",
+   "name": "Switch 1 Off",
+   "transform_3d": {
+    "position": [
+     0,
+     0.68,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.32,
+     0.32,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.5225,
+      0.1706,
+      1.0,
+      1.0
+     ],
+     "stroke": [
+      0.0331,
+      0.0331,
+      0.0732,
+      1.0
+     ],
+     "stroke_width": 0.1,
+     "layer": 6
+    }
+   },
+   "parent": "switch-1"
+  },
+  {
    "id": "wind-0",
    "name": "Wind 0",
    "transform_3d": {
@@ -1451,7 +2933,7 @@
      "properties": {
       "side": -2.1428571428571432,
       "chord": 2.575393768188563,
-      "start_at": 0.3754572952244537,
+      "start_at": 0.39417585976244296,
       "speed": 3.0,
       "turn": 1.5707963267948966
      }
@@ -1505,7 +2987,7 @@
      "properties": {
       "side": -1.4285714285714284,
       "chord": 4.103259033241449,
-      "start_at": 0.14916486070601864,
+      "start_at": 0.11772514622888852,
       "speed": 3.0,
       "turn": 1.5707963267948966
      }
@@ -1559,7 +3041,7 @@
      "properties": {
       "side": -0.7142857142857142,
       "chord": 4.79157423749955,
-      "start_at": 0.39417585976244296,
+      "start_at": 0.5518477538538149,
       "speed": 3.0,
       "turn": 1.5707963267948966
      }
@@ -1613,7 +3095,7 @@
      "properties": {
       "side": 0.0,
       "chord": 5.0,
-      "start_at": 0.11772514622888852,
+      "start_at": 0.9069871853241732,
       "speed": 3.0,
       "turn": 1.5707963267948966
      }
@@ -1667,7 +3149,7 @@
      "properties": {
       "side": 0.7142857142857145,
       "chord": 4.791574237499549,
-      "start_at": 0.5518477538538149,
+      "start_at": 0.04066192191524842,
       "speed": 3.0,
       "turn": 1.5707963267948966
      }
@@ -1721,7 +3203,7 @@
      "properties": {
       "side": 1.4285714285714284,
       "chord": 4.103259033241449,
-      "start_at": 0.9069871853241732,
+      "start_at": 0.17695152244992718,
       "speed": 3.0,
       "turn": 1.5707963267948966
      }
@@ -1775,7 +3257,7 @@
      "properties": {
       "side": 2.1428571428571432,
       "chord": 2.575393768188563,
-      "start_at": 0.04066192191524842,
+      "start_at": 0.21853744633726624,
       "speed": 3.0,
       "turn": 1.5707963267948966
      }
@@ -1788,8 +3270,8 @@
    "name": "Star Sparkle",
    "transform_3d": {
     "position": [
-     -0.4515,
-     2.5605,
+     -1.2142,
+     3.3359,
      0.0
     ],
     "rotation": [
@@ -1860,8 +3342,8 @@
    "name": "Star",
    "transform_3d": {
     "position": [
-     -0.4515,
-     2.5605,
+     -1.2142,
+     3.3359,
      0.0
     ],
     "rotation": [
@@ -1903,8 +3385,8 @@
    "name": "Star Sparkle",
    "transform_3d": {
     "position": [
-     -0.8893,
-     -2.4432,
+     -0.0,
+     -3.55,
      0.0
     ],
     "rotation": [
@@ -1975,8 +3457,8 @@
    "name": "Star",
    "transform_3d": {
     "position": [
-     -0.8893,
-     -2.4432,
+     -0.0,
+     -3.55,
      0.0
     ],
     "rotation": [
@@ -8128,9 +9610,10 @@
      "script": "Hero",
      "properties": {
       "min_x": -2.0,
-      "min_y": -2.0,
+      "min_y": -5.25,
       "max_x": 19.6,
-      "max_y": 9.6
+      "max_y": 9.6,
+      "guide_steps": 54
      }
     }
    }
@@ -8396,7 +9879,7 @@
       "level": 66.0,
       "label": "12-2",
       "title": "Crosswind",
-      "hint": "This launcher cannot turn, and the sun is in the way. Let the wind carry you round",
+      "hint": "Clear the wind tunnel, then tune the thrust",
       "rush": 0.0
      }
     }

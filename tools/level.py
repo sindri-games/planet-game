@@ -501,6 +501,27 @@ def solve(n, level):
             near = min(math.hypot(px - x, py - y) for px, py in path)
             assert near < flight.STAR_REACH * 0.8, \
                 f"level {n + 1}: aiming {f - frames} frames off passes star {i} by {near:.2f}"
+    if "recall" in level:
+        k, aim, tick = level["recall"]
+        li, _, push = plan[k]
+        pad = level["launchers"][li]
+        now = at_launch(level, k)["bodies"]
+        t = flights[k][2]
+
+        def detour(frames):
+            start = flight.launch_state(now[pad["body"]], pad["deg"], flight.aim_after(frames, pad),
+                                        flight.power_after(pad, push), t)
+            return flight.fly(now, start, [], bounds(level), t, pad["body"],
+                              rocks(level), switched_off(level, k), sharks[k])[3]
+
+        point = detour(aim)[tick]
+        # The normal solution must never recall a rocket. The separate
+        # shot has the same two-frame tolerance as a regular star.
+        assert all(math.dist(point, q) > 2 for path, _, _ in flights for q in path)
+        for f in range(aim - STAR_SLACK, aim + STAR_SLACK + 1):
+            assert min(math.dist(point, q) for q in detour(f)[:tick+2]) < flight.STAR_REACH * .8, \
+                f"level {n+1}: recall shot too narrow"
+        stars.append(point)
     return stars, flights
 
 
@@ -558,15 +579,23 @@ def steps_for(level, flights):
         go("wait:0.4", 0.4)
         go("key:Space", 1 / 60)
         go("wait:0.2", 0.2)
-        if frames:
-            key = "D" if frames > 0 else "A"
-            go(f"hold:{key}", 0)
-            go(f"wait:{abs(frames) / 60:.4f}", abs(frames) / 60)
-            go(f"release:{key}", 0)
         if push:
             key = "E" if push > 0 else "Q"
             go(f"hold:{key}", 0)
             go(f"wait:{abs(push) / 60:.4f}", abs(push) / 60)
+            go(f"release:{key}", 0)
+        if "recall" in level and k == level["recall"][0]:
+            _, aim, tick = level["recall"]
+            key = "D" if aim > 0 else "A"
+            go(f"hold:{key}", 0)
+            go(f"wait:{abs(aim) / 60:.4f}", abs(aim) / 60)
+            go(f"release:{key}", 0)
+            go("key:Space", 1 / 60)
+            go(f"wait:{tick / 60 + .5:.2f}", tick / 60 + .5)
+        if frames:
+            key = "D" if frames > 0 else "A"
+            go(f"hold:{key}", 0)
+            go(f"wait:{abs(frames) / 60:.4f}", abs(frames) / 60)
             go(f"release:{key}", 0)
         go("key:Space", 1 / 60)
         go(f"wait:{flights[k][1] + 0.6:.2f}", flights[k][1] + 0.6)
@@ -596,7 +625,7 @@ def steps_for(level, flights):
         spare = 3.0 + 4.0 * len(level["solution"]) + 4.0 * len(level.get("flips", []))
         assert clock + spare <= allowed, \
             f"{level['title']}: the solution takes {clock:.1f} s of {allowed} s"
-    total = len(level["walk_stars"]) + len(level["space_stars"])
+    total = len(level["walk_stars"]) + len(level["space_stars"]) + int("recall" in level)
     steps += ["expect:won=1", f"expect:stars={total}", "wait:1.5", "shot"]
     if level["id"] in (4, 68, 67):
         next_level = LEVELS[LEVELS.index(level) + 1]["id"]
@@ -678,7 +707,8 @@ def hero(s, b, deg, level):
     (hx, hy), turn = on_surface(b, deg, HALF_HEIGHT)
     s.add("hero", "Hero", transform(hx, hy, 0.6, 1.0, 1.0, turn),
           brain=script("scripts/hero.decay", "Hero", min_x=min_x, min_y=min_y,
-                       max_x=max_x, max_y=max_y))
+                       max_x=max_x, max_y=max_y,
+                       **({"guide_steps": level["guide_steps"]} if "guide_steps" in level else {})))
     look = s.add("hero-look", "Hero Look", transform(0, 0, 0), parent="hero")
     astronaut(s, "hero", look)
     # Dust kicked up at Pip's feet on a jump or a landing.
@@ -1012,6 +1042,18 @@ def level_scene(n, level):
         assert not bodies[w[0]].get("slide"), f"level {n + 1}: walk star {i} on a sliding world"
         (x, y), _ = on_surface(bodies[w[0]], w[1], star_height(w))
         star(s, f"star-walk-{i}", x, y)
+    if "recall" in level:
+        x, y = stars.pop()
+        s.add("recall", "Recall Star", transform(x, y, 0), tags=["recall"],
+              spin=script("scripts/world.decay", "Swirl", speed=1.8))
+        s.add("recall-core", "Star Core", transform(0, 0, 0, .72, .72), parent="recall",
+              look=sprite("star", 7))
+        s.add("recall-ring", "Recall Ring", transform(0, 0, 0, 1.36, 1.36), parent="recall",
+              look=shape("ellipse", (.03, .75, 1., .15), (.16, 1., .98), .06, layer=6))
+        for side in (-1, 1):
+            s.add(f"recall-tip-{side}", "Recall Arrow",
+                  transform(side * .68, 0, 0, .27, .28, side * math.pi / 2), parent="recall",
+                  look=shape("polygon", (.16, 1., .98), layer=7, count=3.0))
     for i, (x, y) in enumerate(stars):
         star(s, f"star-space-{i}", x, y)
     for i, (k, fraction) in enumerate(level.get("clocks", [])):

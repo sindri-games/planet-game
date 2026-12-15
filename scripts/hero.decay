@@ -14,7 +14,7 @@
 // launchers are adjustable: Q and E set how hard they throw. Every
 // planet then pulls on the rocket at once, stronger the heavier and nearer it
 // is, stepped at a fixed rate so a launch always flies the same way. The
-// dotted preview is that same flight worked out ahead, to its end. tools/flight.py is the
+// dotted preview is that same flight worked out ahead, with a shorter horizon in later worlds. tools/flight.py is the
 // same flight in Python; the level generator uses it to prove each level.
 
 struct Flight {
@@ -29,7 +29,7 @@ struct Flight {
     bounces: number,
 }
 
-enum ShotEnd { Flying, Lost, Asteroid, Shark, Sun, BlackHole, Shell, Returned,
+enum ShotEnd { Flying, Recall, Lost, Asteroid, Shark, Sun, BlackHole, Shell, Returned,
     BossMiss, BossHit, Button, Stranded, FriendMissing, Land, Home }
 
 struct ShotResult {
@@ -38,6 +38,9 @@ struct ShotResult {
 }
 
 script Hero {
+    @export let guide_steps: number = 0.0;
+    var recall: Entity = null;
+    var walk_action: String = "JUMP";
     @export let run_speed: number = 5.0;
     @export let jump_speed: number = 8.0;
     @export let gravity: number = 20.0;
@@ -154,6 +157,10 @@ script Hero {
         Game.time = 0.0;
         Game.stars = 0.0;
         Game.total = this.stars.length;
+        for ring in World.with_tag("recall") {
+            this.recall = ring;
+            Game.total += 1.0;
+        }
         Game.launches = 0.0;
         Game.falls = 0.0;
         Game.won = 0.0;
@@ -228,6 +235,7 @@ script Hero {
         let move = read_move();
         if move != 0.0 { this.facing = sign(move); }
         let jump = read_go();
+        this.walk_action = "JUMP";
         let pad = launcher_here(pos);
         if pad != null && this.grounded {
             let l = Launcher.on(pad);
@@ -242,7 +250,8 @@ script Hero {
             } else if l.dead && !l.powered {
                 say("No power. Find a battery for this launcher", 0.2);
             } else {
-                say("Space to board the rocket", 0.2);
+                this.walk_action = "BOARD";
+                say("Board the rocket", 0.2);
                 if jump && !sliding() {
                     board(pad);
                     return;
@@ -251,8 +260,14 @@ script Hero {
         }
         let lever = switch_here(pos);
         if pad == null && lever != null && this.grounded {
-            if Switch.on(lever).moves { say("Space to pull the lever", 0.2); }
-            else { say("Space to flip the switch", 0.2); }
+            if Switch.on(lever).moves {
+                this.walk_action = "PULL";
+                say("Pull the lever", 0.2);
+            }
+            else {
+                this.walk_action = "FLIP";
+                say("Flip the switch", 0.2);
+            }
             if jump && !sliding() {
                 say(throw_switch(lever), 2.0);
                 Camera.impact(0.15);
@@ -335,7 +350,7 @@ script Hero {
         if sw.also != null {
             let other = Body.on(sw.also);
             other.slide_to = 1.0 - other.slide_to;
-            return "Swap!";
+            return "Both worlds moved";
         }
         return "The planet slides along its track";
     }
@@ -426,7 +441,9 @@ script Hero {
         this.mode = Mode.Aim;
         Launcher.on(pad).aiming = true;
         World.set_active(this.look, false);
-        if !Launcher.on(pad).turns && adjustable(pad) {
+        if this.recall != null && Launcher.on(pad).turns {
+            say("Ringed stars return your rocket to the pad", 3.0);
+        } else if !Launcher.on(pad).turns && adjustable(pad) {
             say("This one cannot turn. Q and E for power, Space to launch", 3.0);
         } else if !Launcher.on(pad).turns {
             say("This one cannot turn. Space to launch, S to step out", 3.0);
@@ -499,7 +516,9 @@ script Hero {
         let steps = floor(MAX_FLIGHT / FLIGHT_STEP);
         var shown = 0;
         var result = ShotResult(end: ShotEnd.Lost, planet: null);
-        for i in 0..steps {
+        var horizon = steps;
+        if this.guide_steps > 0.0 { horizon = min(steps, this.guide_steps); }
+        for i in 0..horizon {
             f = advance(f, this.planets, this.portals, this.winds);
             result = shot_result(f, l.planet, i + 1 >= steps);
             if result.end != ShotEnd.Flying { break; }
@@ -512,10 +531,18 @@ script Hero {
             }
         }
         for i in shown..this.dots.length { World.set_active(this.dots[i], false); }
+        if result.end == ShotEnd.Flying {
+            hide_ghosts();
+            World.set_active(this.end_land, false);
+            World.set_active(this.end_fail, false);
+            Ui.set_text(this.outcome_label, "");
+            this.shot_hint = "Partial flight preview";
+            return;
+        }
         this.preview_shark = f.shark;
         show_ghosts(f.t);
         this.shot_hint = shot_label(result.end);
-        let landed = result.end == ShotEnd.Land || result.end == ShotEnd.Home
+        let landed = result.end == ShotEnd.Recall || result.end == ShotEnd.Land || result.end == ShotEnd.Home
             || result.end == ShotEnd.Button || result.end == ShotEnd.BossHit;
         var end = this.end_fail;
         if landed { end = this.end_land; }
@@ -683,7 +710,11 @@ script Hero {
     fn shot_result(f: Flight, source: Entity, timed_out: bool) -> ShotResult {
         var end = ShotEnd.Flying;
         var planet: Entity = null;
-        if smashed(f, this.rocks) != null { end = ShotEnd.Asteroid; }
+        if this.recall != null && f.pos.distance(Vec2(this.recall.transform.position.x,
+            this.recall.transform.position.y)) < STAR_REACH {
+            end = ShotEnd.Recall;
+        }
+        else if smashed(f, this.rocks) != null { end = ShotEnd.Asteroid; }
         else if eaten(f) { end = ShotEnd.Shark; }
         else {
             planet = touching(f, this.planets);
@@ -721,6 +752,17 @@ script Hero {
     fn finish_shot(result: ShotResult) {
         let end = result.end;
         let planet = result.planet;
+        if end == ShotEnd.Recall {
+            World.set_active(this.recall, false);
+            this.recall = null;
+            Game.stars += 1.0;
+            this.aim = 0.0;
+            Launcher.on(this.launcher).aim = 0.0;
+            Audio.play("audio/star.wav", 0.6);
+            rewind_shot();
+            say("Star saved! Rocket ready", 2.0);
+            return;
+        }
         if end == ShotEnd.BossHit || end == ShotEnd.BossMiss {
             hurt(planet, spot_at(planet, this.flight.pos, this.flight.t));
             return;
@@ -798,6 +840,7 @@ script Hero {
     }
 
     fn shot_label(end: ShotEnd) -> String {
+        if end == ShotEnd.Recall { return "Star + return"; }
         if end == ShotEnd.Land { return "Safe landing"; }
         if end == ShotEnd.Home { return "Home is in reach"; }
         if end == ShotEnd.Button { return "Rings the switch. Rocket returns"; }
@@ -819,6 +862,14 @@ script Hero {
         // The rocket returns to its pad, the stars it took go back, and the
         // world turns back to how it stood at the launch.
         Game.falls += 1.0;
+        Audio.play("audio/fail.wav", 0.45);
+        rewind_shot();
+        say(why, 2.5);
+    }
+
+    // Only the ringed star survives a recall. Ordinary stars still
+    // require a safe landing on the route to home.
+    fn rewind_shot() {
         Game.time = this.launched_at;
         if this.shark != null { put_shark(this.shark_from, this.flight.pos); }
         for star in this.taken {
@@ -829,11 +880,9 @@ script Hero {
         puff(this.flight.pos, 24);
         World.set_active(this.ship, false);
         Audio.set_volume("music", 1.0);
-        Audio.play("audio/fail.wav", 0.45);
         Launcher.on(this.launcher).used = false;
         Launcher.on(this.launcher).aiming = true;
         this.mode = Mode.Aim;
-        say(why, 2.5);
     }
 
     // ---- Shared --------------------------------------------------------

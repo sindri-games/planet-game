@@ -5,13 +5,14 @@ and the home planet to reach. Every launcher carries one rocket.
 
 `solution` is how the tests finish the level with every star: a list of
 launches, each (launcher index, aim in frames of D held (A if negative),
-seconds after the level starts, and on an adjustable launcher frames of E held
+and on an adjustable launcher frames of E held
 (Q if negative)).
 
 A launcher's power is fixed unless it has `min_power` and `max_power`; then
 Q and E set it between them, starting from `power`. `turns=False` locks its
 aim straight up from the pad. Space stars are placed on the solution's own
-flight path, at the fractions given, so every star can be had.
+flight path at the fractions given. RECALL_ROUTES replaces one of these
+with a ringed star on a separate shot that returns the rocket to its pad.
 
 A level with no launchers is crossed on foot: Pip jumps from world to world,
 and `walk_steps` is how the tests do it. Reaching home on foot wins any level.
@@ -1034,7 +1035,7 @@ LEVELS = [
         home=2,
         launchers=[dict(body=0, deg=0, power=5.0)],
         needs_flips=True,
-        walk_stars=[(0, 100), (0, 250)],
+        walk_stars=[(0, 100, 1.55), (0, 250, 1.55)],
         solution=[(0, 0), (0, -81), (0, 53), (0, -48)],
         hits={0: 0, 1: 1, 2: 2},
         space_stars=[(3, 0.45)],
@@ -1045,37 +1046,47 @@ LEVELS = [
         bodies=[body(0, 0, 2.0, GREEN), body(16, 0, 1.8, HOME)],
         start=(0, 150),
         home=1,
-        launchers=[dict(body=0, deg=0, power=3.5)],
+        launchers=[dict(body=0, deg=36, power=3.5)],
         winds=[(7, 0, 4.0, 3, 0)],
         needs_wind=True,
         walk_stars=[(0, 100), (0, 250)],
-        solution=[(0, 0)],
+        solution=[(0, 48)],
         space_stars=[(0, 0.5)],
     ),
     dict(
         title="Crosswind",
-        hint="This launcher cannot turn, and the sun is in the way. Let the wind carry you round",
-        bodies=[body(0, 0, 2.0, GREEN), body(10, 0, 1.6, SUN, sun=True), body(18, 8, 1.6, HOME)],
+        hint="Clear the wind tunnel, then tune the thrust",
+        bodies=[body(0, 0, 2.0, GREEN), body(10, 0, 1.6, SUN, sun=True), body(18, 8, 1.6, HOME),
+                body(5, 0, 1.25, GREY, density=0.0, slide=(5, -4)),
+                body(8, 7, 1.3, GREY, density=0.0, slide=(8, 3))],
+        switches=[dict(body=0, deg=60, target=3, also=4, moves=True),
+                  dict(body=0, deg=205, target=4, moves=True)],
+        flips=[(0, 0), (1, 0)],
+        needs_flips=True,
         start=(0, 150),
         home=2,
         launchers=[dict(body=0, deg=0, power=6.0, min_power=4.0, max_power=9.0, turns=False)],
         winds=[(5, 0, 2.5, 0, 5)],
         needs_wind=True,
-        walk_stars=[(0, 100), (0, 250)],
+        walk_stars=[(0, 110, 1.55), (0, 270, 1.55)],
         solution=[(0, 0, -15)],
         space_stars=[(0, 0.6)],
     ),
     dict(
         title="Headwind",
-        hint="A gale blows back at you. Find another way round",
-        bodies=[body(0, 0, 2.0, GREEN), body(8, 8, 1.4, ORANGE), body(16, 0, 1.8, HOME)],
+        hint="Rescue your friend and clear the return lane",
+        bodies=[body(0, 0, 2.0, GREEN), body(8, 8, 1.4, ORANGE), body(16, 0, 1.8, HOME),
+                body(12, 6, 1.95, GREY, density=0.0, slide=(15, 8))],
+        friends=[(1, 165, 1)],
+        switches=[dict(body=1, deg=35, target=3, moves=True)],
+        flips=[(0, 1)], needs_flips=True,
         start=(0, 150),
         home=2,
         launchers=[dict(body=0, deg=0, power=5.0), dict(body=1, deg=-45, power=4.0)],
         winds=[(8, 0, 4.0, -9, 0)],
         walk_stars=[(0, 200), (1, 90)],
         solution=[(0, -62), (1, -26)],
-        space_stars=[(1, 0.5)],
+        space_stars=[(0, 0.5)],
     ),
     dict(
         id=68, title="Shift the Sky",
@@ -1095,22 +1106,29 @@ LEVELS = [
     ),
     dict(
         id=69, title="Home at Last",
-        hint="Ride the wind to the amber world. One last friend is waiting there",
+        hint="Clear all three moons. Some levers move a pair",
         bodies=[body(0, 0, 2.0, GREEN), body(16, 0, 2.2, ORANGE),
                 body(16, 8, 1.5, BLUE, density=2.0, slide=(19, 6)),
-                body(23, 12, 1.6, HOME)],
+                body(23, 12, 1.6, HOME),
+                body(5, 0, 1.2, GREY, density=0.0, slide=(5, -4)),
+                body(8.6, 4, 1.3, GREY, density=0.0, slide=(8.6, 0)),
+                body(12, 0, 1.2, GREY, density=0.0, slide=(12, -4))],
         start=(0, 35),
         home=3,
         launchers=[dict(body=0, deg=0, power=3.5, turns=False),
                    dict(body=1, deg=90, power=8.0, turns=False)],
-        switches=[dict(body=2, deg=-90, target=2, moves=True, button=True)],
+        switches=[dict(body=2, deg=-90, target=2, moves=True, button=True),
+                  dict(body=0, deg=120, target=4, also=5, moves=True),
+                  dict(body=0, deg=210, target=4, moves=True),
+                  dict(body=0, deg=300, target=5, also=6, moves=True)],
+        flips=[(1, 0), (3, 0)],
         rings={1: 2},
         winds=[(7, 0, 4.0, 3, 0)],
         needs_wind=True,
         wind_target=1,
         needs_flips=True,
         friends=[(1, 135, 1)],
-        walk_stars=[(0, 65), (1, 155)],
+        walk_stars=[(0, 165, 1.55), (1, 275, 1.55)],
         solution=[(0, 0), (1, 0), (1, 0)],
         space_stars=[(2, 0.65)],
         homecoming=True,
@@ -1215,6 +1233,9 @@ for w, (name, rgb, titles, theme) in enumerate(WORLD_LEVELS):
             level["id"] = legacy_id
         level["label"] = f"{w + 1}-{k + 1}"
         level["theme"] = theme
+        # Later puzzles leave the last stretch for the player to judge.
+        if w >= 3 and not level.get("rush"):
+            level["guide_steps"] = 84 if w < 6 else 54
         for b in level["bodies"]:
             look = theme["looks"].get(b["style"])
             if look and not (b.get("sun") or b.get("ice")):
@@ -1223,3 +1244,54 @@ for w, (name, rgb, titles, theme) in enumerate(WORLD_LEVELS):
     WORLDS.append((name, rgb, first, len(LEVELS)))
 assert len(LEVELS) == len(_BY_TITLE), "every level belongs to exactly one world"
 assert sorted(level["id"] for level in LEVELS) == list(range(1, len(LEVELS) + 1))
+
+# Before this leg, fire a separate shot from the same pad at the same
+# power. The third value is the simulation tick of the ringed star.
+RECALL_ROUTES = {
+    4: (1, 60, 81),
+    7: (0, 90, 41),
+    8: (0, 90, 73),
+    9: (0, 60, 33),
+    10: (0, -40, 81),
+    11: (0, -40, 81),
+    12: (0, 80, 81),
+    14: (0, -90, 41),
+    15: (0, 60, 81),
+    16: (0, 30, 81),
+    18: (0, -90, 57),
+    20: (0, 60, 81),
+    22: (0, 40, 73),
+    23: (1, -20, 81),
+    26: (0, 50, 33),
+    27: (1, 50, 105),
+    31: (1, -80, 81),
+    32: (0, 70, 81),
+    33: (1, 70, 81),
+    34: (1, -90, 81),
+    35: (1, -70, 81),
+    36: (0, 90, 41),
+    37: (2, 90, 73),
+    38: (0, -40, 30),
+    39: (0, -20, 33),
+    40: (0, -50, 49),
+    42: (0, 80, 73),
+    43: (0, -90, 81),
+    44: (1, -10, 81),
+    47: (0, 90, 97),
+    52: (0, 90, 97),
+    53: (0, -90, 81),
+    54: (0, 80, 57),
+    55: (0, 90, 89),
+    56: (0, -80, 65),
+    59: (1, -50, 81),
+    60: (0, 80, 73),
+    61: (1, 80, 81),
+    62: (0, 80, 81),
+    63: (1, 70, 81),
+    65: (0, 90, 89),
+    67: (1, 30, 105),
+}
+for level in LEVELS:
+    if level["id"] in RECALL_ROUTES:
+        level["recall"] = RECALL_ROUTES[level["id"]]
+        level["space_stars"].pop()

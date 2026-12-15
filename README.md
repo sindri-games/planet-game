@@ -193,10 +193,10 @@ on top of every pull.
 
 - 12-1 **Tailwind**: the launcher is too weak to get home alone. Catch the
   wind.
-- 12-2 **Crosswind**: a launcher that cannot turn, aimed at a sun. Pick the
+- 12-2 **Crosswind**: clear the linked moons from the wind tunnel. Pick the
   power that lets the wind carry you round it.
-- 12-3 **Headwind**: a gale blows back at you. Hop over it instead.
-- 12-4 **Home at Last**: ride the solar wind to Pip's last stranded friend,
+- 12-3 **Headwind**: rescue a friend above the gale and shift the moon blocking the return flight.
+- 12-4 **Home at Last**: solve the three-moon lever puzzle, ride the wind to Pip's last friend,
   ring a switch with a rocket, and use the moved planet to swing home together.
 
 Each world has its own sky. On meadow and ocean planets, clouds drift
@@ -208,8 +208,13 @@ twinkle; Pip kicks up dust, squashes on landing, looks round on arriving
 somewhere new, and trembles near a sun. Quiet music plays from the title on,
 and drops away while a rocket is in flight.
 
-Every level has three stars: one to walk to, and two in space that only the
-right flight passes through. Each launcher holds one rocket. A rocket lost in
+Every level has three stars. Walk or jump for stars near the ground and fly
+through the ones in space. In 42 levels, a turquoise ring marks an optional
+detour. Hit it with a rocket to keep that star and return to the launch pad.
+The world rewinds and your aim resets. Other stars picked up on that shot
+return to their places. Take the detour before leaving the planet.
+
+Each launcher holds one rocket. A rocket lost in
 space, burnt by the sun, smashed by an asteroid, or landed on a world with no
 rocket left to launch comes back to its pad so you can try again; the stars it
 took go back too.
@@ -237,7 +242,9 @@ or Left and Right, once there is more than one world.
 The pause card stops everything, a rocket in flight and a rush level's clock
 included, until it is put away.
 
-The dotted line previews the whole flight. A ring marks a useful shot,
+The dotted line previews the whole flight in the first three worlds and
+timed stages. Elsewhere it shows the first 1.4 seconds, dropping to 0.9
+seconds from Shark Bay onward. When the endpoint is visible, a ring marks a useful shot,
 including a safe landing, a switch, or a boss hit. A cross marks a failed
 shot. The label explains the outcome before you fire. The aim arrow grows
 with the launcher's power.

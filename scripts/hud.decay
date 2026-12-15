@@ -131,6 +131,7 @@ script Hud {
         Ui.set_text(el("Debug Label"), hero.shot_hint);
 
         var go = "JUMP";
+        if hero.mode == Mode.Walk { go = hero.walk_action; }
         if hero.mode == Mode.Aim { go = "LAUNCH"; }
         Ui.set_text(el("Jump Button Label"), go);
         let aiming = hero.mode == Mode.Aim;

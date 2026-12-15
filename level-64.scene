@@ -6416,8 +6416,8 @@
    "name": "Star Sparkle",
    "transform_3d": {
     "position": [
-     -0.4515,
-     2.5605,
+     -0.6165,
+     3.4961,
      0.0
     ],
     "rotation": [
@@ -6488,8 +6488,8 @@
    "name": "Star",
    "transform_3d": {
     "position": [
-     -0.4515,
-     2.5605,
+     -0.6165,
+     3.4961,
      0.0
     ],
     "rotation": [
@@ -6531,8 +6531,8 @@
    "name": "Star Sparkle",
    "transform_3d": {
     "position": [
-     -0.8893,
-     -2.4432,
+     -1.2142,
+     -3.3359,
      0.0
     ],
     "rotation": [
@@ -6603,8 +6603,8 @@
    "name": "Star",
    "transform_3d": {
     "position": [
-     -0.8893,
-     -2.4432,
+     -1.2142,
+     -3.3359,
      0.0
     ],
     "rotation": [
@@ -12758,7 +12758,8 @@
       "min_x": -2.0,
       "min_y": -4.0,
       "max_x": 18.0,
-      "max_y": 12.0
+      "max_y": 12.0,
+      "guide_steps": 54
      }
     }
    }
