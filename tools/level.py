@@ -530,7 +530,7 @@ def solve(n, level):
     return stars, flights
 
 
-def steps_for(level, flights):
+def steps_for(level, flights, extra=0):
     """`sindri play run` steps that finish the level with every star."""
     bodies = level["bodies"]
     steps = ["wait:0.3"]
@@ -631,7 +631,7 @@ def steps_for(level, flights):
         assert clock + spare <= allowed, \
             f"{level['title']}: the solution takes {clock:.1f} s of {allowed} s"
     total = len(level["walk_stars"]) + len(level["space_stars"]) + int("recall" in level)
-    steps += ["expect:won=1", f"expect:stars={total}", "wait:1.5", "shot"]
+    steps += ["expect:won=1", f"expect:stars={total + extra}", "wait:1.5", "shot"]
     if level["id"] in (4, 68, 67):
         next_level = LEVELS[[l["id"] for l in LEVELS].index(level["id"]) + 1]["id"]
         steps += ["key:N", "wait:0.3", f"expect:scene=level-{next_level}.scene"]
@@ -1321,6 +1321,32 @@ def route_level(level, route):
     return out
 
 
+def crossed(n, runs, k):
+    """How many of the other routes' space stars run `k` flies through on the
+    way. Routes may share a stretch of flight, and a star on it is picked up
+    by both; one only nearly on a path would make the count a matter of luck."""
+    if len(runs) < 2:
+        return 0
+    paths = [q for path, _, _ in runs[k][1] for q in path]
+    count = 0
+    for j, (run, _, _) in enumerate(runs):
+        if j == k:
+            continue
+        for x, y in solve(n, run)[0]:
+            near = min(math.hypot(px - x, py - y) for px, py in paths)
+            assert not flight.STAR_REACH * 0.8 <= near <= flight.STAR_REACH * 1.2, \
+                f"level {n + 1}: a star of route {j + 1} is too near route {k + 1}'s path to be sure"
+            count += near < flight.STAR_REACH * 0.8
+        # Pip lands where a rocket does; a walk star of another route there
+        # would be picked up too.
+        for w in run.get("walk_stars", []):
+            (x, y), _ = on_surface(run["bodies"][w[0]], w[1], star_height(w))
+            for path, _, _ in runs[k][1]:
+                assert math.hypot(path[-1][0] - x, path[-1][1] - y) > 2.0, \
+                    f"level {n + 1}: route {k + 1} lands on a walk star of route {j + 1}"
+    return count
+
+
 def main():
     title_scene().write(ROOT / "title.scene")
     tests = ["# Written by tools/level.py: each level finished with every star.", ""]
@@ -1329,13 +1355,13 @@ def main():
         n = level["id"] - 1
         s, flights = level_scene(n, level)
         s.write(ROOT / f"level-{n + 1}.scene")
-        tests.append(f'run "level {n + 1}: {level["title"]}" level-{n + 1}.scene \\')
-        tests.append(f'    "{steps_for(level, flights)}"')
+        runs = [(level, flights, f"level {n + 1}: {level['title']}")]
         for j, route in enumerate(level.get("routes", [])):
             other = route_level(level, route)
-            _, more = solve(n, other)
-            tests.append(f'run "level {n + 1}: {level["title"]}, route {j + 2}" level-{n + 1}.scene \\')
-            tests.append(f'    "{steps_for(other, more)}"')
+            runs.append((other, solve(n, other)[1], f"level {n + 1}: {level['title']}, route {j + 2}"))
+        for k, (run, run_flights, name) in enumerate(runs):
+            tests.append(f'run "{name}" level-{n + 1}.scene \\')
+            tests.append(f'    "{steps_for(run, run_flights, crossed(n, runs, k))}"')
         print(f"level-{n + 1}.scene: {level['title']}, {len(s.entities)} entities")
     (ROOT / "tests" / "solutions.sh").write_text("\n".join(tests) + "\n")
     print("title.scene and tests/solutions.sh")

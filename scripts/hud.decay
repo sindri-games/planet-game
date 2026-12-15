@@ -1,6 +1,6 @@
 // The map follows campaign order. Scene and save IDs stay attached to
 // the original puzzles when a new one is inserted.
-shared const LEVEL_COUNT: number = 70.0;
+shared const LEVEL_COUNT: number = 71.0;
 // The campaign's last stop, the homecoming. The stops after it are a bonus
 // world, opened by finishing the campaign.
 shared const FINALE: number = 69.0;

@@ -11,7 +11,8 @@ which has to be changed until a shot exists at all: slide a planet out of the
 way (or a sun into it), switch a planet's pull off, fetch a battery for a dead
 launcher, pick up a stranded friend.
 
-Sixty-nine levels in twelve worlds, gently harder as they go. Levels are
+Seventy-one levels: sixty-nine in twelve worlds, gently harder as they go,
+and a bonus world of big levels opened by getting home. Levels are
 numbered by world and stage: 2-3 is the third level of World 2. Each world has
 its own sky and its own kinds of planet.
 
@@ -199,6 +200,17 @@ on top of every pull.
 - 12-4 **Home at Last**: solve the three-moon lever puzzle, ride the wind to Pip's last friend,
   ring a switch with a rocket, and use the moved planet to swing home together.
 
+**World 13, Far Out** (bonus, opened by getting home): big systems with more
+than one way home. Each way has stars of its own, so no one run gets them all;
+the stars found are remembered across runs, and the map shows how many of the
+level's stars have been found. The camera frames Pip and the shot rather than
+the whole level.
+
+- 13-1 **The Long Haul**: over the top or under the bottom, round a heavy
+  world in the middle.
+- 13-2 **Crossroads**: a sun in the middle, worlds all round it, and three
+  ways home, one of which zigzags across.
+
 Each world has its own sky. On meadow and ocean planets, clouds drift
 over continents and islands. Sand dunes follow the curve of desert worlds,
 rings pass behind banded giants, and tiny houses mark the way home.
@@ -286,7 +298,9 @@ same as a switch or lever when a rocket lands on its world; a planet may be
 hollow, a shell with a door; a level may have a space shark; a level marked `needs_flips` is checked to have no
 shot home at all until something is switched or moved, at the powers written
 in `levels.py` (the wider range every launcher gets may find a shortcut); a level
-with no launchers is crossed on foot. A launcher may be dead until Pip brings
+with no launchers is crossed on foot. A big level (`big`) may list other `routes` home, each with its own launches
+and stars; each is checked and tested on its own, and the tests count the
+stars a route picks up on a stretch it shares with another. A launcher may be dead until Pip brings
 it a battery, and stranded friends must all be found before home counts. A planet's look names how
 `tools/looks.py` draws it. A new level also goes in `sindri.toml`'s scenes, `LEVEL_COUNT` in
 `scripts/hud.decay`, and the export check in CI. Keep existing scene IDs

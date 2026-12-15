@@ -1178,6 +1178,28 @@ LEVELS += [
                      walk_stars=[(2, 160)],
                      space_stars=[(0, 0.5), (1, 0.5), (2, 0.6)])],
     ),
+    dict(
+        id=71,
+        title="Crossroads",
+        big=True,
+        hint="A sun in the middle and worlds all round it. Three ways home: find them all",
+        bodies=[body(0, 0, 2.2, GREEN), body(24, 0, 2.4, SUN, density=3.0, sun=True),
+                body(13, 13, 1.9, BLUE), body(35, 15, 2.0, TEAL), body(13, -13, 1.9, ORANGE),
+                body(35, -15, 2.0, GREY), body(50, 0, 2.3, HOME)],
+        start=(0, 180),
+        home=6,
+        launchers=[_pad(0, 50), _pad(0, 0), _pad(0, -50), _pad(2, -20), _pad(3, -50),
+                   _pad(4, 20), _pad(5, 50)],
+        walk_stars=[(3, 90)],
+        solution=[(0, -12, -6), (3, -64, 4), (4, -28, -1)],
+        space_stars=[(0, 0.5), (1, 0.5), (2, 0.5)],
+        routes=[dict(solution=[(2, 12, -6), (5, 60, 4), (6, 24, -1)],
+                     walk_stars=[(5, 300)],
+                     space_stars=[(0, 0.5), (1, 0.5), (2, 0.5)]),
+                # Low, then up past the sun, and home from above.
+                dict(solution=[(1, 72, -11), (5, 60, 4), (6, -44, 64), (4, -16, 39)],
+                     space_stars=[(0, 0.25), (2, 0.5), (3, 0.6)])],
+    ),
 ]
 
 _BY_TITLE = {level["title"]: level for level in LEVELS}
@@ -1248,7 +1270,7 @@ WORLD_LEVELS = [
           galaxies=(0.85, 0.95, 1.0), looks={})),
     # A bonus world, opened by getting home.
     ("Far Out", (0.95, 0.85, 0.55), [
-        "The Long Haul"],
+        "The Long Haul", "Crossroads"],
      dict(space=(0.03, 0.03, 0.06),
           nebulae=[(0.9, 0.7, 0.4), (0.4, 0.5, 0.95), (0.8, 0.4, 0.8), (0.3, 0.8, 0.8)],
           galaxies=(1.0, 0.92, 0.8), looks={})),
