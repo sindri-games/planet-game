@@ -315,3 +315,36 @@ script Streak {
         this.transform.position.y = sin(this.turn) * u + cos(this.turn) * this.side;
     }
 }
+
+// Scenery only. Keep the rocket and Pip outside the level buttons even
+// when the short side of the camera changes on a portrait display.
+script MapFloat {
+    @export let side: number = 1.0;
+    var clock: number = 0.0;
+
+    fn update(dt: number) {
+        this.clock += dt;
+        let portrait = Viewport.aspect < 1.0;
+        var x = min(5.7, 4.45 + (Viewport.aspect-1.0)*1.6);
+        var y = -1.85;
+        var size = 2.1;
+        if portrait {
+            x = 4.7;
+            y = -4.5 / Viewport.aspect;
+            size = 1.42;
+        }
+        this.transform.position.x = this.side*x;
+        this.transform.position.y = y + 0.16*sin(this.clock*1.4+this.side);
+        this.transform.rotation_z = -0.52 + this.side*0.09*sin(this.clock);
+        this.transform.scale.x = size*0.68;
+        this.transform.scale.y = size;
+    }
+}
+
+// Keep the map horizon below the page indicators as the camera grows taller.
+script MapHorizon {
+    @export let radius: number = 6.5;
+    fn update(dt: number) {
+        this.transform.position.y = -this.radius - 5.0 / min(1.0, Viewport.aspect);
+    }
+}

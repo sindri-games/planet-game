@@ -80,13 +80,14 @@ class Scene:
         self.entities.append(entity)
         return id
 
-    def button(self, id, name, x, y, w, h, label, size=0.06, fill=(1, 1, 1, 0.16),
+    def button(self, id, name, x, y, w, h, label, size=0.06,
                classes=(), parent=None, layer=110):
         """A button: its shape is what is pressed, and its label sits centred in
         it. The scene's values are a plain fallback; `ui.weave` styles both."""
         self.add(id, name, transform(x, y, 0, w, h), parent=parent,
                  classes=("button", *classes),
-                 panel=ui_shape(fill, layer=layer, radius=0.4),
+                 panel=panel("launch" if "primary" in classes else "blue", layer,
+                             .19 if h <= .12 else .34),
                  button={"sindri.ui.button": {"label": ""}},
                  layout={"sindri.ui.layout": {"direction": "row", "spacing": 0.0,
                                               "justify": "center", "align": "center"}})
@@ -113,3 +114,21 @@ def particles(texture="textures/dot.png", playing=True, rate=10.0, max_alive=200
         "gravity": [0.0, 0.0], "drag": drag, "size": size, "size_end": size_end,
         "colors": [colour(c) for c in colors], "random_rotation": False, "spin": 0.0,
         "space": space, "layer": layer, "glow": glow, "per_distance": per_distance}}
+
+
+def sprite(asset, layer, shader=None, params=None):
+    data = dict(texture=f"textures/{asset}.png", layer=layer, tint=[1, 1, 1, 1])
+    if shader:
+        data["shader"] = f"shaders/{shader}.wgsl"
+        data["shader_params"] = params or [0, 0, 0, 0]
+    return {"sindri.sprite": data}
+
+
+def image(asset, layer=120):
+    return {"sindri.ui.image": dict(texture=f"textures/{asset}.png", layer=layer,
+                                    anchor="center", tint=[1, 1, 1, 1])}
+
+def panel(asset, layer, scale):
+    frame = image(asset, layer)
+    frame["sindri.ui.image"].update(draw="sliced", border_scale=scale / 360)
+    return frame
