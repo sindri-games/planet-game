@@ -365,8 +365,12 @@ def every_shot(level, li, off=frozenset()):
 def solve(n, level):
     """Flies the solution; returns the space stars' positions and each flight."""
     bodies = level["bodies"]
-    for l in level["launchers"]:
+    launchers = level["launchers"]
+    for l in launchers:
         assert not bodies[l["body"]].get("orbit"), "launchers stand on still planets"
+    # The puzzle checks are about the level as designed, before every
+    # launcher's power could be set (see `with_thrust`).
+    level = dict(level, launchers=level.get("designed", level["launchers"]))
     if level.get("needs_flips"):
         # A puzzle: as the level starts, no shot from anywhere gets home.
         for li in range(len(level["launchers"])):
@@ -391,6 +395,7 @@ def solve(n, level):
         for li in range(len(level["launchers"])):
             assert ("land", level["home"]) not in every_shot(flat, li), \
                 f"level {n + 1}: launcher {li} reaches home without bouncing"
+    level = dict(level, launchers=launchers)
     flights = []
     plan = launches(level)
     # A launcher's rocket goes once, unless it comes back.
@@ -628,7 +633,7 @@ def steps_for(level, flights):
     total = len(level["walk_stars"]) + len(level["space_stars"]) + int("recall" in level)
     steps += ["expect:won=1", f"expect:stars={total}", "wait:1.5", "shot"]
     if level["id"] in (4, 68, 67):
-        next_level = LEVELS[LEVELS.index(level) + 1]["id"]
+        next_level = LEVELS[[l["id"] for l in LEVELS].index(level["id"]) + 1]["id"]
         steps += ["key:N", "wait:0.3", f"expect:scene=level-{next_level}.scene"]
     if level.get("homecoming"):
         steps += ["expect:rescued=1", "click:next-button", "wait:0.4", "expect:scene=title.scene"]
@@ -768,19 +773,26 @@ def hud(s, n, level):
              classes=["corner", "menu"])
     s.button("restart-button", "Restart Button", 0.46, 0.9, 0.14, 0.1, "R", size=0.05,
              classes=["corner", "restart"])
-    s.button("left-button", "Left Button", -0.42, -0.82, 0.2, 0.2, "<", size=0.07,
-             classes=["pad", "left"])
-    s.button("right-button", "Right Button", -0.16, -0.82, 0.2, 0.2, ">", size=0.07,
-             classes=["pad", "right"])
-    s.button("jump-button", "Jump Button", 0.32, -0.82, 0.36, 0.2, "JUMP", size=0.06,
-             classes=["primary", "jump"])
-    s.button("out-button", "Out Button", 0.32, -0.6, 0.2, 0.1, "OUT", size=0.04,
-             classes=["small", "out"])
-    # Shown on adjustable launchers only.
-    s.button("less-button", "Less Button", -0.42, -0.6, 0.2, 0.1, "-", size=0.06,
-             classes=["small", "less"])
-    s.button("more-button", "More Button", -0.16, -0.6, 0.2, 0.1, "+", size=0.06,
-             classes=["small", "more"])
+    # Touch: the left of the screen is a stick (Sindri's own, drawn where the
+    # thumb lands), and a tap anywhere on the right jumps, boards and
+    # launches. The tap area is an invisible button, so the stick never takes
+    # a thumb that lands there.
+    s.add("tap-zone", "Tap Zone", transform(0.5, -0.1, 0, 1.0, 1.6), classes=["tap-zone"],
+          panel=ui_shape((0, 0, 0, 0), layer=100, radius=0.0),
+          button={"sindri.ui.button": {"label": ""}})
+    s.add("stick-ring", "Stick Ring", transform(-0.75, -0.6, 0, 0.26, 0.26),
+          panel={"sindri.ui.shape": {"kind": "ellipse", "count": 48.0,
+                                     "fill": colour((0.08, 0.12, 0.25, 0.22)),
+                                     "stroke": colour((0.75, 0.85, 1.0, 0.45)),
+                                     "stroke_width": 0.04, "layer": 120, "anchor": "center"}})
+    s.add("stick-knob", "Stick Knob", transform(-0.75, -0.6, 0, 0.11, 0.11),
+          panel={"sindri.ui.shape": {"kind": "ellipse", "count": 48.0,
+                                     "fill": colour((0.75, 0.85, 1.0, 0.55)),
+                                     "stroke": colour((1.0, 0.86, 0.3, 0.9)),
+                                     "stroke_width": 0.08, "layer": 121, "anchor": "center"}})
+    # Steps off a launcher; shown while aiming only.
+    s.button("out-button", "Out Button", 0.3, 0.9, 0.14, 0.1, "OUT", size=0.035,
+             classes=["corner", "out"])
     s.add("power-label", "Power Label", transform(-0.29, -0.49, 0, 0.5, 0.05), classes=["power"],
           label=text("POWER {}%", 0.04, (1.0, 0.75, 0.4)))
 
@@ -1235,10 +1247,54 @@ def title_scene():
     return s
 
 
+THRUST_OFFSET = 1.5  # how far a launcher starts from the power its solution needs
+THRUST_SLACK = 1.5   # how far past that either way its power can still be set
+
+
+def with_thrust(level):
+    """Every launcher's power can be set. One with a fixed `power` gets a range
+    round it and starts `THRUST_OFFSET` away, alternately below and above, so
+    the solution has to set it. `thrust` on a launcher overrides the range as
+    (start, min, max).
+
+    The extra power may open shortcuts the level was not designed for. That
+    is allowed: the stars lie on the designed route, so a shortcut costs
+    them. The `needs_*` checks in `solve` look at the launchers as designed,
+    kept here as `designed`."""
+    launchers = []
+    pushes = {}
+    rate = flight.POWER_RATE * flight.STEP
+    for li, l in enumerate(level.get("launchers", [])):
+        l = dict(l)
+        if not adjustable(l):
+            want = l["power"]
+            if "thrust" in l:
+                start, lo, hi = l["thrust"]
+            else:
+                # On a rush level the clock is the challenge, so the power
+                # starts where the solution needs it.
+                offset = 0.0 if level.get("rush") else THRUST_OFFSET
+                start = want + (offset if (level["id"] + li) % 2 else -offset)
+                lo = max(1.5, min(start, want) - THRUST_SLACK)
+                hi = max(start, want) + THRUST_SLACK
+            l.update(power=start, min_power=lo, max_power=hi)
+            pushes[li] = round((want - start) / rate)
+        launchers.append(l)
+    if not pushes:
+        return level
+    level = dict(level, designed=level["launchers"])
+    solution = []
+    for step in level.get("solution", []):
+        li, frames, push = tuple(step) + (0,) * (3 - len(step))
+        solution.append((li, frames, pushes.get(li, push)))
+    return dict(level, launchers=launchers, solution=solution)
+
+
 def main():
     title_scene().write(ROOT / "title.scene")
     tests = ["# Written by tools/level.py: each level finished with every star.", ""]
     for level in sorted(LEVELS, key=lambda level: level["id"]):
+        level = with_thrust(level)
         n = level["id"] - 1
         s, flights = level_scene(n, level)
         s.write(ROOT / f"level-{n + 1}.scene")

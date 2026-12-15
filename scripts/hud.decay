@@ -43,6 +43,9 @@ shared fn leave(to: String) {
 }
 
 // A level's interface: score, messages, buttons and the end-of-level panel.
+// How far the stick's knob travels from the middle of its ring, in screen units.
+const STICK_TRAVEL: number = 0.1;
+
 script Hud {
     @export let level: number = 1.0;
     // The level as the player sees it, world and stage: "2-3".
@@ -69,10 +72,9 @@ script Hud {
     fn start() {
         this.hero = World.find("Hero");
         for name in [
-            "Clock Label", "Debug Label", "Done Detail", "Done Panel", "Done Title", "Jump Button Label",
-            "Less Button", "Less Button Label", "Level Title", "Menu Button", "Message",
-            "More Button", "More Button Label", "Next Button", "Next Button Label",
-            "Out Button", "Out Button Label", "Power Label", "Restart Button",
+            "Clock Label", "Debug Label", "Done Detail", "Done Panel", "Done Title",
+            "Level Title", "Menu Button", "Message", "Next Button", "Next Button Label",
+            "Out Button", "Out Button Label", "Power Label", "Restart Button", "Stick Ring", "Stick Knob",
             "Retry Button", "Rocket Count", "Star Count",
             "Pause Panel", "Pause Detail", "Levels Button", "Again Button", "Resume Button"] {
             this.ui[name] = World.find(name);
@@ -130,18 +132,12 @@ script Hud {
         Ui.set_text(el("Message"), text);
         Ui.set_text(el("Debug Label"), hero.shot_hint);
 
-        var go = "JUMP";
-        if hero.mode == Mode.Walk { go = hero.walk_action; }
-        if hero.mode == Mode.Aim { go = "LAUNCH"; }
-        Ui.set_text(el("Jump Button Label"), go);
         let aiming = hero.mode == Mode.Aim;
         World.set_active(el("Out Button"), aiming);
         World.set_active(el("Out Button Label"), aiming);
         let tuning = aiming && hero.launcher != null && adjustable(hero.launcher);
-        for name in ["Less Button", "Less Button Label", "More Button", "More Button Label",
-            "Power Label"] {
-            World.set_active(el(name), tuning);
-        }
+        World.set_active(el("Power Label"), tuning);
+        draw_stick();
         if tuning {
             let l = Launcher.on(hero.launcher);
             Ui.set_number(el("Power Label"), floor(l.strength / l.max_power * 100.0 + 0.5));
@@ -154,6 +150,20 @@ script Hud {
             }
             this.done_for += dt;
             if this.done_for > 1.0 { finished(); }
+        }
+    }
+
+    // The stick's ring sits where the thumb landed, and the knob shows how
+    // far it is pushed. Nothing shows while no thumb is on it.
+    fn draw_stick() {
+        let held = stick_held();
+        World.set_active(el("Stick Ring"), held);
+        World.set_active(el("Stick Knob"), held);
+        if held {
+            let at = Stick.anchor;
+            el("Stick Ring").transform.position = Vec3(at.x, at.y, 0.0);
+            el("Stick Knob").transform.position = Vec3(at.x + Stick.x * STICK_TRAVEL,
+                at.y - Stick.y * STICK_TRAVEL, 0.0);
         }
     }
 

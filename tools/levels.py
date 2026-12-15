@@ -8,8 +8,11 @@ launches, each (launcher index, aim in frames of D held (A if negative),
 and on an adjustable launcher frames of E held
 (Q if negative)).
 
-A launcher's power is fixed unless it has `min_power` and `max_power`; then
-Q and E set it between them, starting from `power`. `turns=False` locks its
+A launcher's `power` is what its solution throws at. Unless it has
+`min_power` and `max_power`, tools/level.py gives it a range round that and
+starts it some way off (see `with_thrust`), so every launcher's power is set
+with Q and E (or the touch stick). The `needs_*` checks below look at the
+launchers as written here. `turns=False` locks its
 aim straight up from the pad. Space stars are placed on the solution's own
 flight path at the fractions given. RECALL_ROUTES replaces one of these
 with a ringed star on a separate shot that returns the rocket to its pad.
@@ -395,9 +398,9 @@ LEVELS = [
         belts=[belt(10, 1, 6.0, 0.0, 25, [10, 11, 19, 20], size=0.4)],
         start=(0, 120),
         home=2,
-        launchers=[dict(body=0, deg=40, power=6.5)],
+        launchers=[dict(body=0, deg=40, power=7.0)],
         walk_stars=[(0, 220)],
-        solution=[(0, -7)],
+        solution=[(0, -35)],
         space_stars=[(0, 0.3), (0, 0.6)],
     ),
     dict(
@@ -464,7 +467,7 @@ LEVELS = [
         start=(0, 90),
         home=2,
         launchers=[dict(body=0, deg=20, power=7.0),
-                   dict(body=1, deg=0, power=6.0, dead=True)],
+                   dict(body=1, deg=0, power=6.2, dead=True)],
         batteries=[(0, 230, 0)],
         friends=[(1, 130, 1)],
         walk_stars=[(1, 200)],
@@ -882,9 +885,9 @@ LEVELS = [
                 body(3.2, -8.8, 1.8, HOME)],
         start=(0, 150),
         home=2,
-        launchers=[dict(body=0, deg=0, power=7.5)],
+        launchers=[dict(body=0, deg=0, power=7.6)],
         walk_stars=[(0, 120)],
-        solution=[(0, -47)],
+        solution=[(0, -51)],
         space_stars=[(0, 0.4), (0, 0.75)],
     ),
     dict(
@@ -896,7 +899,7 @@ LEVELS = [
         home=2,
         wormholes=[((1.4, 4.5), (18.3, -3.7))],
         needs_wormhole=True,
-        launchers=[dict(body=0, deg=90, power=4.7)],
+        launchers=[dict(body=0, deg=90, power=5.2)],
         walk_stars=[(0, 260)],
         solution=[(0, 31)],
         space_stars=[(0, 0.3)],
@@ -1016,7 +1019,7 @@ LEVELS = [
         start=(0, 150),
         home=2,
         launchers=[dict(body=0, deg=0, power=5.0), dict(body=1, deg=240, power=7.5),
-                   dict(body=0, deg=20, power=5.0)],
+                   dict(body=0, deg=20, power=5.1)],
         needs_flips=True,
         walk_stars=[],
         solution=[(0, 0), (1, 24), (2, 18)],

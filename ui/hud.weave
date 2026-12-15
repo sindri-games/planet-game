@@ -1,6 +1,7 @@
 /* A level's screen. The playfield is the star of it, so the frame keeps to
-   the edges: the level's card at the top middle, menu and restart in the top
-   corners, walking and aiming bottom left, launching bottom right. Sizes are
+   the edges: the level's card at the top middle, menu, restart and OUT in the
+   top corners. There are no buttons along the bottom: on a touch screen the
+   left half is a stick and a tap on the right half jumps and launches. Sizes are
    in `--u`: a hundredth of the screen's height when it is wide, and a little
    under a hundredth of its width when it is tall, so the frame keeps its
    proportions and its buttons stay big enough for a thumb. */
@@ -64,33 +65,20 @@
 .button.restart { anchor: top-right; x: calc(var(--u) * -6.5); y: calc(var(--u) * -6.5); }
 .restart-label { font-size: calc(var(--u) * 3.4); }
 
-/* -- Walking and aiming, bottom left ------------------------------------ */
+.button.out { anchor: top-right; x: calc(var(--u) * -17); y: calc(var(--u) * -6.5); width: calc(var(--u) * 11); }
+.out-label { width: calc(var(--u) * 11); font-size: calc(var(--u) * 2.4); letter-spacing: 2px; }
 
-.pad { width: calc(var(--u) * 12); height: calc(var(--u) * 12); border-radius: calc(var(--u) * 4); }
-.pad-label { width: calc(var(--u) * 12); height: calc(var(--u) * 12); font-size: calc(var(--u) * 5.5); line-height: calc(var(--u) * 12); }
-.button.left { anchor: bottom-left; x: calc(var(--u) * 10); y: calc(var(--u) * 10); }
-.button.right { anchor: bottom-left; x: calc(var(--u) * 24); y: calc(var(--u) * 10); }
+/* -- Touch: stick on the left, tap on the right --------------------------- */
 
-.small { width: calc(var(--u) * 12); height: calc(var(--u) * 6); border-radius: calc(var(--u) * 1.8); }
-.small-label { width: calc(var(--u) * 12); height: calc(var(--u) * 6); font-size: calc(var(--u) * 3.4); line-height: calc(var(--u) * 6); }
-.button.less { anchor: bottom-left; x: calc(var(--u) * 10); y: calc(var(--u) * 22); }
-.button.more { anchor: bottom-left; x: calc(var(--u) * 24); y: calc(var(--u) * 22); }
+/* Invisible: it only catches the right thumb's taps, below the top corners. */
+.tap-zone { anchor: bottom-right; x: -25vw; y: 41vh; width: 50vw; height: 82vh; }
+
 .power {
-    anchor: bottom-left; x: calc(var(--u) * 17); y: calc(var(--u) * 28.5);
-    width: calc(var(--u) * 28); height: calc(var(--u) * 3);
-    font-size: calc(var(--u) * 2.3); line-height: calc(var(--u) * 3); letter-spacing: 1px;
+    anchor: bottom; x: 0; y: calc(var(--u) * 6);
+    width: calc(var(--u) * 40); height: calc(var(--u) * 4);
+    font-size: calc(var(--u) * 2.8); line-height: calc(var(--u) * 4); letter-spacing: 2px;
     color: var(--gold);
 }
-
-/* -- Launching, bottom right -------------------------------------------- */
-
-.button.jump {
-    anchor: bottom-right; x: calc(var(--u) * -17); y: calc(var(--u) * 10);
-    width: calc(var(--u) * 26); height: calc(var(--u) * 12); border-radius: calc(var(--u) * 4);
-}
-.jump-label { width: calc(var(--u) * 26); height: calc(var(--u) * 12); font-size: calc(var(--u) * 4); line-height: calc(var(--u) * 12); letter-spacing: 2px; }
-.button.out { anchor: bottom-right; x: calc(var(--u) * -17); y: calc(var(--u) * 22); }
-.out-label { font-size: calc(var(--u) * 2.4); letter-spacing: 2px; }
 
 /* -- The card at the end ------------------------------------------------- */
 
@@ -135,22 +123,11 @@
     .debug { y: calc(var(--u) * -24); }
 }
 
-/* Separate thumb zones. Keep power directly above steering and OUT above
-   the launch key, leaving a gap so a thumb can slide off a held control. */
+/* Tall screens: the corners follow the width. */
 @media (orientation: portrait) {
-    .pad, .pad-label { width: 18vw; height: 17vw; }
-    .pad-label { font-size: 8vw; line-height: 17vw; }
-    .button.left { x: 13vw; y: 14vw; }
-    .button.right { x: 34vw; y: 14vw; }
-    .button.jump { x: -22vw; y: 14vw; width: 36vw; height: 17vw; }
-    .jump-label { width: 36vw; height: 17vw; font-size: 5.4vw; line-height: 17vw; }
-    .small, .small-label { width: 18vw; height: 14vw; }
-    .small-label { font-size: 6vw; line-height: 14vw; }
-    .button.less { x: 13vw; y: 33vw; }
-    .button.more { x: 34vw; y: 33vw; }
-    .button.out { x: -22vw; y: 33vw; width: 24vw; }
-    .out-label { width: 24vw; font-size: 4vw; }
-    .power { x: 23.5vw; y: 44vw; width: 42vw; height: 5vw; font-size: 3.5vw; line-height: 5vw; }
+    .button.out { x: -24vw; y: -8vw; width: 18vw; }
+    .out-label { width: 18vw; font-size: 3.3vw; }
+    .power { y: 10vw; width: 60vw; height: 6vw; font-size: 4vw; line-height: 6vw; }
     .corner, .corner-label { width: 13vw; height: 13vw; }
     .corner-label { font-size: 4vw; line-height: 13vw; }
     .button.menu { x: 12vw; y: -8vw; width: 21vw; }
@@ -158,18 +135,4 @@
     .button.restart { x: -9vw; y: -8vw; }
     .restart-label { font-size: 5vw; }
 }
-@media (orientation: landscape) and (max-height: 480px) {
-    .pad, .pad-label { width: 17vh; height: 16vh; }
-    .pad-label { font-size: 7vh; line-height: 16vh; }
-    .button.left { x: 13vh; y: 12vh; }
-    .button.right { x: 33vh; y: 12vh; }
-    .button.jump { x: -22vh; y: 12vh; width: 34vh; height: 16vh; }
-    .jump-label { width: 34vh; height: 16vh; font-size: 5vh; line-height: 16vh; }
-    .small, .small-label { width: 17vh; height: 12vh; }
-    .small-label { font-size: 5vh; line-height: 12vh; }
-    .button.less { x: 13vh; y: 29vh; }
-    .button.more { x: 33vh; y: 29vh; }
-    .button.out { x: -22vh; y: 29vh; }
-    .out-label { font-size: 3.5vh; }
-    .power { x: 23vh; y: 38vh; width: 40vh; height: 4vh; font-size: 3vh; line-height: 4vh; }
-}
+

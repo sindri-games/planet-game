@@ -780,9 +780,9 @@
      "source": "scripts/world.decay",
      "script": "Launcher",
      "properties": {
-      "power": 8.0,
-      "min_power": 0.0,
-      "max_power": 0.0,
+      "power": 9.5,
+      "min_power": 6.5,
+      "max_power": 11.0,
       "turns": true,
       "deg": 120.0,
       "rocket_name": "Launcher 0 Rocket",
@@ -1036,9 +1036,9 @@
      "source": "scripts/world.decay",
      "script": "Launcher",
      "properties": {
-      "power": 8.0,
-      "min_power": 0.0,
-      "max_power": 0.0,
+      "power": 6.5,
+      "min_power": 5.0,
+      "max_power": 9.5,
       "turns": true,
       "deg": 0.0,
       "rocket_name": "Launcher 1 Rocket",
@@ -9110,12 +9110,12 @@
    "parent": "restart-button"
   },
   {
-   "id": "left-button",
-   "name": "Left Button",
+   "id": "tap-zone",
+   "name": "Tap Zone",
    "transform_3d": {
     "position": [
-     -0.42,
-     -0.82,
+     0.5,
+     -0.1,
      0
     ],
     "rotation": [
@@ -9125,335 +9125,40 @@
      1.0
     ],
     "scale": [
-     0.2,
-     0.2,
+     1.0,
+     1.6,
      1.0
     ]
    },
    "components": {
-    "sindri.ui.image": {
-     "texture": "textures/blue.png",
-     "layer": 110,
-     "anchor": "center",
-     "tint": [
-      1,
-      1,
-      1,
-      1
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0,
+      0.0,
+      0.0,
+      0
      ],
-     "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "layer": 100,
+     "corner_radius": 0.0,
+     "anchor": "center"
     },
     "sindri.ui.button": {
      "label": ""
     },
-    "sindri.ui.layout": {
-     "direction": "row",
-     "spacing": 0.0,
-     "justify": "center",
-     "align": "center"
-    },
     "weave.style": {
      "classes": [
-      "button",
-      "pad",
-      "left"
+      "tap-zone"
      ]
     }
    }
   },
   {
-   "id": "left-button-label",
-   "name": "Left Button Label",
+   "id": "stick-ring",
+   "name": "Stick Ring",
    "transform_3d": {
     "position": [
-     0,
-     0,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.2,
-     0.2,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "<",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.07,
-     "line_height": 0.084,
-     "anchor": "center",
-     "color": [
-      1.0,
-      1.0,
-      1.0,
-      0.9
-     ],
-     "layer": 121,
-     "line_align": "center",
-     "shadow": {
-      "offset": [
-       0.0,
-       -0.004
-      ],
-      "color": [
-       0,
-       0,
-       0,
-       0.55
-      ],
-      "softness": 0.004
-     }
-    },
-    "weave.style": {
-     "classes": [
-      "button-label",
-      "pad-label",
-      "left-label"
-     ]
-    }
-   },
-   "parent": "left-button"
-  },
-  {
-   "id": "right-button",
-   "name": "Right Button",
-   "transform_3d": {
-    "position": [
-     -0.16,
-     -0.82,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.2,
-     0.2,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/blue.png",
-     "layer": 110,
-     "anchor": "center",
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.0009444444444444445
-    },
-    "sindri.ui.button": {
-     "label": ""
-    },
-    "sindri.ui.layout": {
-     "direction": "row",
-     "spacing": 0.0,
-     "justify": "center",
-     "align": "center"
-    },
-    "weave.style": {
-     "classes": [
-      "button",
-      "pad",
-      "right"
-     ]
-    }
-   }
-  },
-  {
-   "id": "right-button-label",
-   "name": "Right Button Label",
-   "transform_3d": {
-    "position": [
-     0,
-     0,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.2,
-     0.2,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": ">",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.07,
-     "line_height": 0.084,
-     "anchor": "center",
-     "color": [
-      1.0,
-      1.0,
-      1.0,
-      0.9
-     ],
-     "layer": 121,
-     "line_align": "center",
-     "shadow": {
-      "offset": [
-       0.0,
-       -0.004
-      ],
-      "color": [
-       0,
-       0,
-       0,
-       0.55
-      ],
-      "softness": 0.004
-     }
-    },
-    "weave.style": {
-     "classes": [
-      "button-label",
-      "pad-label",
-      "right-label"
-     ]
-    }
-   },
-   "parent": "right-button"
-  },
-  {
-   "id": "jump-button",
-   "name": "Jump Button",
-   "transform_3d": {
-    "position": [
-     0.32,
-     -0.82,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.36,
-     0.2,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/launch.png",
-     "layer": 110,
-     "anchor": "center",
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.0009444444444444445
-    },
-    "sindri.ui.button": {
-     "label": ""
-    },
-    "sindri.ui.layout": {
-     "direction": "row",
-     "spacing": 0.0,
-     "justify": "center",
-     "align": "center"
-    },
-    "weave.style": {
-     "classes": [
-      "button",
-      "primary",
-      "jump"
-     ]
-    }
-   }
-  },
-  {
-   "id": "jump-button-label",
-   "name": "Jump Button Label",
-   "transform_3d": {
-    "position": [
-     0,
-     0,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.36,
-     0.2,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "JUMP",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.06,
-     "line_height": 0.072,
-     "anchor": "center",
-     "color": [
-      1.0,
-      1.0,
-      1.0,
-      0.9
-     ],
-     "layer": 121,
-     "line_align": "center",
-     "shadow": {
-      "offset": [
-       0.0,
-       -0.004
-      ],
-      "color": [
-       0,
-       0,
-       0,
-       0.55
-      ],
-      "softness": 0.004
-     }
-    },
-    "weave.style": {
-     "classes": [
-      "button-label",
-      "primary-label",
-      "jump-label"
-     ]
-    }
-   },
-   "parent": "jump-button"
-  },
-  {
-   "id": "out-button",
-   "name": "Out Button",
-   "transform_3d": {
-    "position": [
-     0.32,
+     -0.75,
      -0.6,
      0
     ],
@@ -9464,7 +9169,93 @@
      1.0
     ],
     "scale": [
-     0.2,
+     0.26,
+     0.26,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "ellipse",
+     "count": 48.0,
+     "fill": [
+      0.0072,
+      0.0134,
+      0.0509,
+      0.22
+     ],
+     "stroke": [
+      0.5225,
+      0.6921,
+      1.0,
+      0.45
+     ],
+     "stroke_width": 0.04,
+     "layer": 120,
+     "anchor": "center"
+    }
+   }
+  },
+  {
+   "id": "stick-knob",
+   "name": "Stick Knob",
+   "transform_3d": {
+    "position": [
+     -0.75,
+     -0.6,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.11,
+     0.11,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "ellipse",
+     "count": 48.0,
+     "fill": [
+      0.5225,
+      0.6921,
+      1.0,
+      0.55
+     ],
+     "stroke": [
+      1.0,
+      0.7106,
+      0.0732,
+      0.9
+     ],
+     "stroke_width": 0.08,
+     "layer": 121,
+     "anchor": "center"
+    }
+   }
+  },
+  {
+   "id": "out-button",
+   "name": "Out Button",
+   "transform_3d": {
+    "position": [
+     0.3,
+     0.9,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.14,
      0.1,
      1.0
     ]
@@ -9495,7 +9286,7 @@
     "weave.style": {
      "classes": [
       "button",
-      "small",
+      "corner",
       "out"
      ]
     }
@@ -9517,7 +9308,7 @@
      1.0
     ],
     "scale": [
-     0.2,
+     0.14,
      0.1,
      1.0
     ]
@@ -9526,8 +9317,8 @@
     "sindri.ui.text": {
      "text": "OUT",
      "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.04,
-     "line_height": 0.048,
+     "font_size": 0.035,
+     "line_height": 0.042,
      "anchor": "center",
      "color": [
       1.0,
@@ -9554,238 +9345,12 @@
     "weave.style": {
      "classes": [
       "button-label",
-      "small-label",
+      "corner-label",
       "out-label"
      ]
     }
    },
    "parent": "out-button"
-  },
-  {
-   "id": "less-button",
-   "name": "Less Button",
-   "transform_3d": {
-    "position": [
-     -0.42,
-     -0.6,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.2,
-     0.1,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/blue.png",
-     "layer": 110,
-     "anchor": "center",
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.0005277777777777778
-    },
-    "sindri.ui.button": {
-     "label": ""
-    },
-    "sindri.ui.layout": {
-     "direction": "row",
-     "spacing": 0.0,
-     "justify": "center",
-     "align": "center"
-    },
-    "weave.style": {
-     "classes": [
-      "button",
-      "small",
-      "less"
-     ]
-    }
-   }
-  },
-  {
-   "id": "less-button-label",
-   "name": "Less Button Label",
-   "transform_3d": {
-    "position": [
-     0,
-     0,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.2,
-     0.1,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "-",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.06,
-     "line_height": 0.072,
-     "anchor": "center",
-     "color": [
-      1.0,
-      1.0,
-      1.0,
-      0.9
-     ],
-     "layer": 121,
-     "line_align": "center",
-     "shadow": {
-      "offset": [
-       0.0,
-       -0.004
-      ],
-      "color": [
-       0,
-       0,
-       0,
-       0.55
-      ],
-      "softness": 0.004
-     }
-    },
-    "weave.style": {
-     "classes": [
-      "button-label",
-      "small-label",
-      "less-label"
-     ]
-    }
-   },
-   "parent": "less-button"
-  },
-  {
-   "id": "more-button",
-   "name": "More Button",
-   "transform_3d": {
-    "position": [
-     -0.16,
-     -0.6,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.2,
-     0.1,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.image": {
-     "texture": "textures/blue.png",
-     "layer": 110,
-     "anchor": "center",
-     "tint": [
-      1,
-      1,
-      1,
-      1
-     ],
-     "draw": "sliced",
-     "border_scale": 0.0005277777777777778
-    },
-    "sindri.ui.button": {
-     "label": ""
-    },
-    "sindri.ui.layout": {
-     "direction": "row",
-     "spacing": 0.0,
-     "justify": "center",
-     "align": "center"
-    },
-    "weave.style": {
-     "classes": [
-      "button",
-      "small",
-      "more"
-     ]
-    }
-   }
-  },
-  {
-   "id": "more-button-label",
-   "name": "More Button Label",
-   "transform_3d": {
-    "position": [
-     0,
-     0,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     0.2,
-     0.1,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.ui.text": {
-     "text": "+",
-     "font": "fonts/ChakraPetch-Bold.ttf",
-     "font_size": 0.06,
-     "line_height": 0.072,
-     "anchor": "center",
-     "color": [
-      1.0,
-      1.0,
-      1.0,
-      0.9
-     ],
-     "layer": 121,
-     "line_align": "center",
-     "shadow": {
-      "offset": [
-       0.0,
-       -0.004
-      ],
-      "color": [
-       0,
-       0,
-       0,
-       0.55
-      ],
-      "softness": 0.004
-     }
-    },
-    "weave.style": {
-     "classes": [
-      "button-label",
-      "small-label",
-      "more-label"
-     ]
-    }
-   },
-   "parent": "more-button"
   },
   {
    "id": "power-label",

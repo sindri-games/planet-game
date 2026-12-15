@@ -229,15 +229,26 @@ or Left and Right, once there is more than one world.
 
 | | Keyboard | Touch |
 | --- | --- | --- |
-| Walk round a planet | A / D or arrows | < and > |
-| Jump, board a launcher, flip a switch, launch | Space, W or Up | JUMP / LAUNCH |
-| Aim (on a launcher) | A / D | < and > |
-| Power (on an adjustable launcher) | Q / E | - and + |
-| Step off a launcher | S or Down | OUT |
+| Walk round a planet | A / D or arrows | Stick left and right |
+| Jump, board a launcher, flip a switch, launch | Space, W or Up | Tap the right half |
+| Aim (on a launcher) | A / D | Stick left and right |
+| Power (on a launcher) | Q / E | Stick up and down |
+| Step off a launcher | S or Down | OUT, top right |
 | Restart the level | R | R |
 | Pause, and resume | Escape | MENU, then RESUME |
 | Level select | L | MENU, then LEVELS |
 | Next level, when home | N or Enter | NEXT |
+
+There are no buttons along the bottom of a touch screen. A thumb anywhere on
+the left half is a stick, centred where it lands. A small push moves slowly,
+for a fine aim or power, and a full push moves at full speed. On a launcher, a
+push mostly sideways only aims and one mostly up or down only sets the power.
+
+Every launcher's power can be set, and it starts away from what the level's
+own solution needs. That opens shortcuts the levels were not designed for,
+and they are allowed: the stars lie along the designed route, so a shortcut
+home costs stars. On a rush level the power starts where the solution needs
+it. Each time Pip boards, the launcher's power and aim start over.
 
 The pause card stops everything, a rocket in flight and a rush level's clock
 included, until it is put away.
@@ -273,7 +284,8 @@ icy, have a pull that a switch turns on and off, or sit on a track that a
 lever slides it along (or swaps it with another planet); a button does the
 same as a switch or lever when a rocket lands on its world; a planet may be
 hollow, a shell with a door; a level may have a space shark; a level marked `needs_flips` is checked to have no
-shot home at all until something is switched or moved; a level
+shot home at all until something is switched or moved, at the powers written
+in `levels.py` (the wider range every launcher gets may find a shortcut); a level
 with no launchers is crossed on foot. A launcher may be dead until Pip brings
 it a battery, and stranded friends must all be found before home counts. A planet's look names how
 `tools/looks.py` draws it. A new level also goes in `sindri.toml`'s scenes, `LEVEL_COUNT` in
