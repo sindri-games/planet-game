@@ -86,7 +86,8 @@ class Scene:
         it. The scene's values are a plain fallback; `ui.weave` styles both."""
         self.add(id, name, transform(x, y, 0, w, h), parent=parent,
                  classes=("button", *classes),
-                 panel=panel("launch" if "primary" in classes else "blue", layer, .34),
+                 panel=panel("launch" if "primary" in classes else "blue", layer,
+                             .19 if h <= .12 else .34),
                  button={"sindri.ui.button": {"label": ""}},
                  layout={"sindri.ui.layout": {"direction": "row", "spacing": 0.0,
                                               "justify": "center", "align": "center"}})

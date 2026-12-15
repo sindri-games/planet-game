@@ -9511,7 +9511,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""
@@ -9624,7 +9624,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""
@@ -10076,7 +10076,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""
@@ -10189,7 +10189,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""
@@ -10302,7 +10302,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""
@@ -10708,7 +10708,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""
@@ -10822,7 +10822,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""
@@ -11216,7 +11216,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""
@@ -11330,7 +11330,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""
@@ -11444,7 +11444,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""

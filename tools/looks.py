@@ -50,17 +50,8 @@ class Painter:
 
 def hole(p):
     """A black hole: a dark heart in a bright, turning swirl of hot gas."""
-    for j, (k, rgba) in enumerate([(4.2, (0.5, 0.25, 0.95, 0.10)),
-                                   (2.8, (1.0, 0.5, 0.25, 0.16)),
-                                   (1.8, (1.0, 0.8, 0.5, 0.28))]):
-        p.add(f"Swirl {j}", transform(0, 0, 0, k, k * 0.55, j * 0.9),
-                      shape("ellipse", (0, 0, 0, 0), rgba[:3] + (rgba[3] * 3,), 0.06 / k,
-                            layer=1, blend="add"),
-                      spin=script("scripts/world.decay", "Swirl", speed=1.8 - j * 0.5))
-    p.add("Halo", transform(0, 0, 0, 2.2, 2.2),
-          shape("ellipse", (0.45, 0.2, 0.9, 0.18), layer=1, blend="add"))
-    p.add("Rim", transform(0, 0, 0, 1.08, 1.08),
-          shape("ellipse", (0, 0, 0, 0), (1.0, 0.85, 0.55, 0.9), 0.05, layer=3))
+    p.add("Accretion Disk", transform(0, 0, 0, 4, 4, .24),
+          sprite("dot", 3, "accretion"))
 
 
 def repel(p):

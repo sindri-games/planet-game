@@ -130,6 +130,7 @@
 
 @media (orientation: portrait) {
     .message, .debug { width: 94vw; }
+    .done-button-label { letter-spacing: 1px; }
     .message { font-size: 3.6vw; line-height: 4.4vw; }
     .debug { y: calc(var(--u) * -24); }
 }

@@ -628,8 +628,8 @@
    }
   },
   {
-   "id": "planet-1-swirl-0-1",
-   "name": "Planet 1 Swirl 0",
+   "id": "planet-1-accretion-disk-1",
+   "name": "Planet 1 Accretion Disk",
    "transform_3d": {
     "position": [
      0,
@@ -639,225 +639,32 @@
     "rotation": [
      0.0,
      0.0,
-     0.0,
-     1.0
+     0.119712,
+     0.992809
     ],
     "scale": [
-     4.2,
-     2.31,
+     4,
+     4,
      1.0
     ]
    },
    "components": {
-    "sindri.script": {
-     "source": "scripts/world.decay",
-     "script": "Swirl",
-     "properties": {
-      "speed": 1.8
-     }
-    },
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.0,
-      0.0,
-      0.0,
+    "sindri.sprite": {
+     "texture": "textures/dot.png",
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/accretion.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
       0
-     ],
-     "stroke": [
-      0.214,
-      0.0509,
-      0.89,
-      0.30000000000000004
-     ],
-     "stroke_width": 0.014285714285714285,
-     "layer": 1,
-     "blend": "add"
-    }
-   },
-   "parent": "planet-1"
-  },
-  {
-   "id": "planet-1-swirl-1-2",
-   "name": "Planet 1 Swirl 1",
-   "transform_3d": {
-    "position": [
-     0,
-     0,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.434966,
-     0.900447
-    ],
-    "scale": [
-     2.8,
-     1.54,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.script": {
-     "source": "scripts/world.decay",
-     "script": "Swirl",
-     "properties": {
-      "speed": 1.3
-     }
-    },
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke": [
-      1.0,
-      0.214,
-      0.0509,
-      0.48
-     ],
-     "stroke_width": 0.02142857142857143,
-     "layer": 1,
-     "blend": "add"
-    }
-   },
-   "parent": "planet-1"
-  },
-  {
-   "id": "planet-1-swirl-2-3",
-   "name": "Planet 1 Swirl 2",
-   "transform_3d": {
-    "position": [
-     0,
-     0,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.783327,
-     0.62161
-    ],
-    "scale": [
-     1.8,
-     0.99,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.script": {
-     "source": "scripts/world.decay",
-     "script": "Swirl",
-     "properties": {
-      "speed": 0.8
-     }
-    },
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke": [
-      1.0,
-      0.6038,
-      0.214,
-      0.8400000000000001
-     ],
-     "stroke_width": 0.03333333333333333,
-     "layer": 1,
-     "blend": "add"
-    }
-   },
-   "parent": "planet-1"
-  },
-  {
-   "id": "planet-1-halo-4",
-   "name": "Planet 1 Halo",
-   "transform_3d": {
-    "position": [
-     0,
-     0,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     2.2,
-     2.2,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.1706,
-      0.0331,
-      0.7874,
-      0.18
-     ],
-     "stroke": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke_width": 0.0,
-     "layer": 1,
-     "blend": "add"
-    }
-   },
-   "parent": "planet-1"
-  },
-  {
-   "id": "planet-1-rim-5",
-   "name": "Planet 1 Rim",
-   "transform_3d": {
-    "position": [
-     0,
-     0,
-     0
-    ],
-    "rotation": [
-     0.0,
-     0.0,
-     0.0,
-     1.0
-    ],
-    "scale": [
-     1.08,
-     1.08,
-     1.0
-    ]
-   },
-   "components": {
-    "sindri.shape": {
-     "kind": "ellipse",
-     "fill": [
-      0.0,
-      0.0,
-      0.0,
-      0
-     ],
-     "stroke": [
-      1.0,
-      0.6921,
-      0.2633,
-      0.9
-     ],
-     "stroke_width": 0.05,
-     "layer": 3
+     ]
     }
    },
    "parent": "planet-1"
@@ -8510,7 +8317,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""
@@ -8623,7 +8430,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""
@@ -9075,7 +8882,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""
@@ -9188,7 +8995,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""
@@ -9301,7 +9108,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""
@@ -9707,7 +9514,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""
@@ -9821,7 +9628,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""
@@ -10215,7 +10022,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""
@@ -10329,7 +10136,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""
@@ -10443,7 +10250,7 @@
       1
      ],
      "draw": "sliced",
-     "border_scale": 0.0009444444444444445
+     "border_scale": 0.0005277777777777778
     },
     "sindri.ui.button": {
      "label": ""
