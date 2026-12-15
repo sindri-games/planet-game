@@ -1151,6 +1151,35 @@ LEVELS = [
 # and the far galaxies' tint. `looks` swaps the look of its ordinary planets
 # for the world's own, by style; suns, home, heavy giants, ice and any planet
 # a hint names by colour keep theirs.
+# Far Out: big levels with more than one way home. `routes` lists the other
+# ways, each with its own launches and stars, so no one run finds every star.
+# The camera frames the shot rather than the whole level (`big`).
+def _pad(b, deg, power=6.5, low=3.0, high=11.0):
+    return dict(body=b, deg=deg, power=power, min_power=low, max_power=high)
+
+
+LEVELS += [
+    dict(
+        id=70,
+        title="The Long Haul",
+        big=True,
+        hint="A long way home, and more than one way there. Each way has its own stars",
+        bodies=[body(0, 0, 2.2, GREEN), body(15, 9, 2.0, BLUE), body(15, -9, 2.0, ORANGE),
+                body(29, 0, 3.6, PURPLE, density=2.4), body(43, 11, 2.0, TEAL),
+                body(43, -11, 2.0, GREY), body(58, 0, 2.3, HOME)],
+        start=(0, 90),
+        home=6,
+        launchers=[_pad(0, 20), _pad(0, -40), _pad(1, -30), _pad(2, 30), _pad(4, -40),
+                   _pad(5, 40)],
+        walk_stars=[(1, 200)],
+        solution=[(0, -28, -6), (2, -76, 64), (4, -24, 4)],
+        space_stars=[(0, 0.5), (1, 0.5), (2, 0.6)],
+        routes=[dict(solution=[(1, 4, -6), (3, 76, 64), (5, 24, 4)],
+                     walk_stars=[(2, 160)],
+                     space_stars=[(0, 0.5), (1, 0.5), (2, 0.6)])],
+    ),
+]
+
 _BY_TITLE = {level["title"]: level for level in LEVELS}
 WORLD_LEVELS = [
     ("The Cradle", (0.45, 0.9, 0.5), [
@@ -1217,6 +1246,12 @@ WORLD_LEVELS = [
      dict(space=(0.02, 0.05, 0.09),
           nebulae=[(0.5, 0.8, 1.0), (0.9, 0.9, 1.0), (0.3, 0.5, 0.9)],
           galaxies=(0.85, 0.95, 1.0), looks={})),
+    # A bonus world, opened by getting home.
+    ("Far Out", (0.95, 0.85, 0.55), [
+        "The Long Haul"],
+     dict(space=(0.03, 0.03, 0.06),
+          nebulae=[(0.9, 0.7, 0.4), (0.4, 0.5, 0.95), (0.8, 0.4, 0.8), (0.3, 0.8, 0.8)],
+          galaxies=(1.0, 0.92, 0.8), looks={})),
 ]
 for _level in LEVELS:
     for _b in _level["bodies"]:
@@ -1239,6 +1274,9 @@ for w, (name, rgb, titles, theme) in enumerate(WORLD_LEVELS):
         # Later puzzles leave the last stretch for the player to judge.
         if w >= 3 and not level.get("rush"):
             level["guide_steps"] = 84 if w < 6 else 54
+        if level.get("big"):
+            # A big level's shots are long: show more of each.
+            level["guide_steps"] = 120
         for b in level["bodies"]:
             look = theme["looks"].get(b["style"])
             if look and not (b.get("sun") or b.get("ice")):

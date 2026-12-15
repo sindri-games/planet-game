@@ -125,6 +125,9 @@ script Switch {
     }
 }
 
+// The least a big level's camera shows while aiming or flying.
+const ROAM_LEAST: number = 18.0;
+
 // The camera. While Pip walks it rides along and turns so Pip's feet point
 // down; while Pip aims or flies it pulls back to show the whole level.
 script Follow {
@@ -133,6 +136,9 @@ script Follow {
     @export let overview_x: number = 0.0;
     @export let overview_y: number = 0.0;
     @export let overview_size: number = 20.0;
+    // On a level bigger than this the camera does not pull back to show it
+    // all while aiming or flying: it frames Pip and the shot instead.
+    @export let roam_size: number = 0.0;
     var hero: Entity = null;
     var woke: bool = false;
     var home: Entity = null;
@@ -157,19 +163,43 @@ script Follow {
         var y = this.hero.transform.position.y;
         var turn = this.hero.transform.rotation_z;
         var size = this.walk_size;
-        if this.clock < 1.2 || Hero.on(this.hero).mode != Mode.Walk || sliding() {
+        let roams = this.roam_size > 0.0 && this.overview_size > this.roam_size;
+        var rate = 4.0;
+        // A big level is shown whole for longer, to take it in.
+        var opening = 1.2;
+        if roams { opening = 3.0; }
+        if this.clock < opening || Hero.on(this.hero).mode != Mode.Walk || sliding() {
             x = this.overview_x;
             y = this.overview_y;
             turn = 0.0;
             size = this.overview_size;
+            if roams && this.clock >= opening && !sliding() {
+                // Frame Pip and the shot: the shown path's end while aiming,
+                // the rocket while it flies.
+                let at = Hero.on(this.hero).camera_at;
+                let pip = Vec2(this.hero.transform.position.x, this.hero.transform.position.y);
+                // In flight the rocket matters more than where it left.
+                var lean = 0.5;
+                if Hero.on(this.hero).mode == Mode.Fly { lean = 0.7; rate = 7.0; }
+                x = pip.x + (at.x - pip.x) * lean;
+                y = pip.y + (at.y - pip.y) * lean;
+                // The camera's size is its shorter side; it keeps both in view
+                // with room round them.
+                let dx = abs(pip.x - at.x) * 2.0 * max(lean, 1.0 - lean) + 8.0;
+                let dy = abs(pip.y - at.y) * 2.0 * max(lean, 1.0 - lean) + 8.0;
+                let a = Viewport.aspect;
+                var span = max(dx, dy * a);
+                if a >= 1.0 { span = max(dy, dx / a); }
+                size = clamp(span, ROAM_LEAST, this.roam_size);
+            }
         }
         if this.home != null && Game.won > 0.0 {
             x = this.home.transform.position.x;
             y = this.home.transform.position.y - 0.35;
             size = 8.5;
         }
-        this.transform.position.x = approach(this.transform.position.x, x, 4.0, dt);
-        this.transform.position.y = approach(this.transform.position.y, y, 4.0, dt);
+        this.transform.position.x = approach(this.transform.position.x, x, rate, dt);
+        this.transform.position.y = approach(this.transform.position.y, y, rate, dt);
         let now = this.transform.rotation_z;
         this.transform.rotation_z = now + wrap_angle(turn - now) * min(1.0, 3.5 * dt);
         this.size = approach(this.size, size, 3.0, dt);

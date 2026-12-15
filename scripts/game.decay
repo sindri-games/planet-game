@@ -17,6 +17,27 @@ state Game {
     // While the pause card is up nothing moves: every script that steps by
     // the frame's time skips its update.
     var paused: bool = false;
+    // On a level with several routes home, stars are remembered across runs:
+    // the level's number, and how many of its stars have ever been found.
+    var level: number = 0.0;
+    var routes: bool = false;
+    var found: number = 0.0;
+}
+
+// The name a star is remembered by: its level and where it floats.
+shared fn star_key(star: Entity) -> String {
+    return "got_" + Game.level + "_" + floor(star.transform.position.x * 10.0 + 0.5)
+        + "_" + floor(star.transform.position.y * 10.0 + 0.5);
+}
+
+// Remembers a star picked up on a level with several routes.
+shared fn note_star(star: Entity) {
+    if !Game.routes { return; }
+    let key = star_key(star);
+    if !Save.flag(key, false) {
+        Save.set_flag(key, true);
+        Game.found += 1.0;
+    }
 }
 
 // The rocket's flight is stepped at this fixed rate whatever the frame rate,

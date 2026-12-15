@@ -1,12 +1,15 @@
 // The map follows campaign order. Scene and save IDs stay attached to
 // the original puzzles when a new one is inserted.
-shared const LEVEL_COUNT: number = 69.0;
+shared const LEVEL_COUNT: number = 70.0;
+// The campaign's last stop, the homecoming. The stops after it are a bonus
+// world, opened by finishing the campaign.
+shared const FINALE: number = 69.0;
 const EARLY_STOP: number = 5.0;
 const EARLY_SCENE: number = 68.0;
 
 fn level_at(stop: number) -> number {
     if stop == EARLY_STOP { return EARLY_SCENE; }
-    if stop > EARLY_STOP && stop < LEVEL_COUNT { return stop - 1.0; }
+    if stop > EARLY_STOP && stop < FINALE { return stop - 1.0; }
     return stop;
 }
 
@@ -26,7 +29,7 @@ fn unlocked_stop() -> number {
 
     // Old saves stored the next scene ID. Players who already finished
     // Headwind can go straight to the new finale.
-    if Save.flag("done_67", false) { return LEVEL_COUNT; }
+    if Save.flag("done_67", false) { return FINALE; }
     let old = Save.number("unlocked", 1.0);
     if old <= EARLY_STOP { return old; }
     return stop_for(old);
@@ -54,6 +57,8 @@ script Hud {
     @export let hint: String = "";
     // A rush level gives this many seconds to get home; 0 for no rush.
     @export let rush: number = 0.0;
+    // Whether the level has several routes home, each with its own stars.
+    @export let routes: bool = false;
     var hero: Entity = null;
     var saved: bool = false;
     var done_for: number = 0.0;
@@ -85,12 +90,22 @@ script Hud {
         World.set_active(el("Clock Label"), this.rush > 0.0);
         Game.left = this.rush;
         this.home = World.find("Home");
-        if this.level == LEVEL_COUNT {
+        if this.level == FINALE {
             this.homecoming = World.find("Homecoming");
             World.set_active(this.homecoming, false);
+        }
+        if this.level == FINALE || this.level == LEVEL_COUNT {
             Ui.set_text(el("Next Button Label"), "MAP");
         }
         Ui.set_text(el("Level Title"), this.label + "  " + this.title);
+        Game.level = this.level;
+        Game.routes = this.routes;
+        Game.found = 0.0;
+        if this.routes {
+            for star in World.with_tag("star") {
+                if Save.flag(star_key(star), false) { Game.found += 1.0; }
+            }
+        }
         Hero.on(this.hero).message = this.hint;
         Hero.on(this.hero).message_time = 5.0;
     }
@@ -204,7 +219,10 @@ script Hud {
     fn save() {
         this.saved = true;
         let key = "stars_" + this.level;
-        Save.set_number(key, max(Save.number(key, 0.0), Game.stars));
+        var got = Game.stars;
+        if this.routes { got = Game.found; }
+        Save.set_number(key, max(Save.number(key, 0.0), got));
+        Save.set_number("total_" + this.level, Game.total);
         let next = min(stop_for(this.level) + 1.0, LEVEL_COUNT);
         Save.set_number("campaign_unlocked", max(unlocked_stop(), next));
         Save.set_flag("done_" + this.level, true);
@@ -214,11 +232,20 @@ script Hud {
         World.set_active(el("Done Panel"), true);
         var title = "HOME!";
         if Game.stars >= Game.total { title = "HOME, WITH EVERY STAR!"; }
+        if this.routes && Game.found >= Game.total { title = "EVERY ROUTE FOUND!"; }
         Ui.set_text(el("Done Title"), title);
         var rockets = Game.launches + " rockets";
         if Game.launches == 1.0 { rockets = "1 rocket"; }
         Ui.set_text(el("Done Detail"),
             Game.stars + " of " + Game.total + " stars, " + rockets);
+        if this.routes {
+            // No one run gets them all: each route home has its own.
+            Ui.set_text(el("Done Detail"), Game.stars + " stars this way. Found "
+                + Game.found + " of " + Game.total + ": try another route");
+            if Game.found >= Game.total {
+                Ui.set_text(el("Done Detail"), "All " + Game.total + " stars, " + rockets);
+            }
+        }
         if this.homecoming != null {
             Ui.set_text(el("Done Title"), "HOME AT LAST");
             Ui.set_text(el("Done Detail"), "Pip and friends made it home. " + Game.stars
@@ -226,7 +253,7 @@ script Hud {
         }
         if Input.just_pressed("N") || Input.just_pressed("Enter")
             || Ui.is_pressed(el("Next Button")) {
-            if this.level == LEVEL_COUNT { leave("title.scene"); }
+            if this.level == FINALE || this.level == LEVEL_COUNT { leave("title.scene"); }
             else { leave(level_scene(stop_for(this.level) + 1.0)); }
             return;
         }
@@ -337,7 +364,9 @@ script Title {
             World.set_active(World.find(name + " Here"), level == open && !done);
             World.set_active(World.find(name + " Info"), level == shown);
             var stars = "";
-            if done { stars = Save.number("stars_" + id, 0.0) + "/3"; }
+            if done {
+                stars = Save.number("stars_" + id, 0.0) + "/" + Save.number("total_" + id, 3.0);
+            }
             Ui.set_text(World.find(name + " Stars"), stars);
             if level == shown {
                 var detail = "Not played yet";
