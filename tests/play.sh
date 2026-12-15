@@ -49,7 +49,7 @@ run "pause to levels" level-1.scene \
 
 # A rocket aimed off into space comes back to its pad, ready to try again.
 run "lost in space" level-2.scene \
-    "wait:0.3 place:hero=2.171,1.520 wait:0.4 key:Space hold:A wait:1.8 release:A key:Space wait:3 expect:falls=1 expect:launches=1 expect:won=0 shot"
+    "wait:0.3 place:hero=2.171,1.520 wait:0.4 key:Space wait:0.2 hold:E wait:0.5000 release:E hold:A wait:1.8 release:A key:Space wait:3 expect:falls=1 expect:launches=1 expect:won=0 shot"
 
 # The sun burns a rocket aimed straight at it.
 run "sun" level-10.scene \
@@ -62,7 +62,7 @@ run "dead end" level-3.scene \
 
 # An asteroid smashes a rocket that flies into it, and the rocket comes back.
 run "asteroid" level-43.scene \
-    "wait:0.3 place:hero=1.724,1.446 wait:0.4 key:Space wait:0.2 hold:A wait:0.5 release:A key:Space wait:3 expect:falls=1 expect:launches=1 expect:won=0 shot"
+    "wait:0.3 place:hero=1.724,1.446 wait:0.4 key:Space wait:0.2 hold:Q wait:0.6667 release:Q hold:A wait:0.5 release:A key:Space wait:3 expect:falls=1 expect:launches=1 expect:won=0 shot"
 
 # A lever slides the grey world out of the way, and only then is home in reach.
 run "lever" level-16.scene \
@@ -123,7 +123,7 @@ run "too slow" level-48.scene \
 
 # Boomerang can be cleared directly, but the ringed star needs its own launch.
 run "skip recall" level-7.scene \
-    "wait:0.3 place:hero=-2.443,-0.889 wait:0.4 place:hero=2.302,0.838 wait:0.4 key:Space wait:0.2 hold:A wait:0.5 release:A key:Space wait:5.52 expect:won=1 expect:stars=2 expect:launches=1"
+    "wait:0.3 place:hero=-2.443,-0.889 wait:0.4 place:hero=2.302,0.838 wait:0.4 key:Space wait:0.2 hold:Q wait:0.5000 release:Q hold:A wait:0.5 release:A key:Space wait:5.52 expect:won=1 expect:stars=2 expect:launches=1"
 run "bank recall" level-7.scene \
     "wait:0.3 place:hero=2.302,0.838 wait:0.4 key:Space wait:0.2 hold:D wait:1.5 release:D key:Space wait:1.18 expect:won=0 expect:stars=1 expect:falls=0 expect:launches=1"
 
