@@ -2959,13 +2959,13 @@
    }
   },
   {
-   "id": "star-space-0-sparkle",
-   "name": "Star Sparkle",
+   "id": "recall",
+   "name": "Recall Star",
    "transform_3d": {
     "position": [
-     9.8838,
-     6.9268,
-     0.0
+     16.1625,
+     10.1782,
+     0
     ],
     "rotation": [
      0.0,
@@ -2980,64 +2980,28 @@
     ]
    },
    "components": {
-    "sindri.particles": {
-     "playing": true,
-     "texture": "textures/spark.png",
-     "rate": 2.5,
-     "max": 6,
-     "lifetime": 0.8,
-     "lifetime_spread": 0.2,
-     "speed": 0.3,
-     "speed_spread": 0.3,
-     "direction": 90.0,
-     "spread": 360,
-     "shape": "circle",
-     "offset": [
-      0.0,
-      0.0
-     ],
-     "shape_size": [
-      0.7,
-      0.7
-     ],
-     "gravity": [
-      0.0,
-      0.0
-     ],
-     "drag": 0.0,
-     "size": 0.35,
-     "size_end": 0.05,
-     "colors": [
-      [
-       1.0,
-       0.89,
-       0.3185,
-       1.0
-      ],
-      [
-       1.0,
-       0.6921,
-       0.0732,
-       0.0
-      ]
-     ],
-     "random_rotation": false,
-     "spin": 0.0,
-     "space": "world",
-     "layer": 6,
-     "glow": true,
-     "per_distance": 0.0
+    "sindri.script": {
+     "source": "scripts/world.decay",
+     "script": "Swirl",
+     "properties": {
+      "speed": 1.8
+     }
+    },
+    "sindri.tags": {
+     "tags": [
+      "recall"
+     ]
     }
    }
   },
   {
-   "id": "star-space-0",
-   "name": "Star",
+   "id": "recall-core",
+   "name": "Star Core",
    "transform_3d": {
     "position": [
-     9.8838,
-     6.9268,
-     0.0
+     0,
+     0,
+     0
     ],
     "rotation": [
      0.0,
@@ -3046,32 +3010,152 @@
      1.0
     ],
     "scale": [
-     0.62,
-     0.62,
+     0.72,
+     0.72,
      1.0
     ]
    },
    "components": {
     "sindri.sprite": {
      "texture": "textures/star.png",
-     "layer": 6,
+     "layer": 7,
      "tint": [
       1,
       1,
       1,
       1
      ]
-    },
-    "sindri.script": {
-     "source": "scripts/world.decay",
-     "script": "Spinner"
-    },
-    "sindri.tags": {
-     "tags": [
-      "star"
-     ]
     }
-   }
+   },
+   "parent": "recall"
+  },
+  {
+   "id": "recall-ring",
+   "name": "Recall Ring",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.36,
+     1.36,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "ellipse",
+     "fill": [
+      0.0023,
+      0.5225,
+      1.0,
+      0.15
+     ],
+     "stroke": [
+      0.022,
+      1.0,
+      0.9551,
+      1.0
+     ],
+     "stroke_width": 0.06,
+     "layer": 6
+    }
+   },
+   "parent": "recall"
+  },
+  {
+   "id": "recall-tip--1",
+   "name": "Recall Arrow",
+   "transform_3d": {
+    "position": [
+     -0.68,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.27,
+     0.28,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.022,
+      1.0,
+      0.9551,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 7,
+     "count": 3.0
+    }
+   },
+   "parent": "recall"
+  },
+  {
+   "id": "recall-tip-1",
+   "name": "Recall Arrow",
+   "transform_3d": {
+    "position": [
+     0.68,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.707107,
+     0.707107
+    ],
+    "scale": [
+     0.27,
+     0.28,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.shape": {
+     "kind": "polygon",
+     "fill": [
+      0.022,
+      1.0,
+      0.9551,
+      1.0
+     ],
+     "stroke": [
+      0.0,
+      0.0,
+      0.0,
+      0
+     ],
+     "stroke_width": 0.0,
+     "layer": 7,
+     "count": 3.0
+    }
+   },
+   "parent": "recall"
   },
   {
    "id": "dot-0",
@@ -9075,7 +9159,8 @@
       "min_x": -2.0,
       "min_y": -2.0,
       "max_x": 16.05,
-      "max_y": 11.0
+      "max_y": 11.0,
+      "guide_steps": 84
      }
     }
    }

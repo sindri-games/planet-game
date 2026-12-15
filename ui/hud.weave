@@ -134,3 +134,42 @@
     .message { font-size: 3.6vw; line-height: 4.4vw; }
     .debug { y: calc(var(--u) * -24); }
 }
+
+/* Separate thumb zones. Keep power directly above steering and OUT above
+   the launch key, leaving a gap so a thumb can slide off a held control. */
+@media (orientation: portrait) {
+    .pad, .pad-label { width: 18vw; height: 17vw; }
+    .pad-label { font-size: 8vw; line-height: 17vw; }
+    .button.left { x: 13vw; y: 14vw; }
+    .button.right { x: 34vw; y: 14vw; }
+    .button.jump { x: -22vw; y: 14vw; width: 36vw; height: 17vw; }
+    .jump-label { width: 36vw; height: 17vw; font-size: 5.4vw; line-height: 17vw; }
+    .small, .small-label { width: 18vw; height: 14vw; }
+    .small-label { font-size: 6vw; line-height: 14vw; }
+    .button.less { x: 13vw; y: 33vw; }
+    .button.more { x: 34vw; y: 33vw; }
+    .button.out { x: -22vw; y: 33vw; width: 24vw; }
+    .out-label { width: 24vw; font-size: 4vw; }
+    .power { x: 23.5vw; y: 44vw; width: 42vw; height: 5vw; font-size: 3.5vw; line-height: 5vw; }
+    .corner, .corner-label { width: 13vw; height: 13vw; }
+    .corner-label { font-size: 4vw; line-height: 13vw; }
+    .button.menu { x: 12vw; y: -8vw; width: 21vw; }
+    .menu-label { width: 21vw; font-size: 3.3vw; letter-spacing: 1px; }
+    .button.restart { x: -9vw; y: -8vw; }
+    .restart-label { font-size: 5vw; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+    .pad, .pad-label { width: 17vh; height: 16vh; }
+    .pad-label { font-size: 7vh; line-height: 16vh; }
+    .button.left { x: 13vh; y: 12vh; }
+    .button.right { x: 33vh; y: 12vh; }
+    .button.jump { x: -22vh; y: 12vh; width: 34vh; height: 16vh; }
+    .jump-label { width: 34vh; height: 16vh; font-size: 5vh; line-height: 16vh; }
+    .small, .small-label { width: 17vh; height: 12vh; }
+    .small-label { font-size: 5vh; line-height: 12vh; }
+    .button.less { x: 13vh; y: 29vh; }
+    .button.more { x: 33vh; y: 29vh; }
+    .button.out { x: -22vh; y: 29vh; }
+    .out-label { font-size: 3.5vh; }
+    .power { x: 23vh; y: 38vh; width: 40vh; height: 4vh; font-size: 3vh; line-height: 4vh; }
+}

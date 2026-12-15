@@ -121,6 +121,12 @@ run "spaghettified" level-53.scene \
 run "too slow" level-48.scene \
     "wait:15.3 expect:left<0.01 wait:0.8 shot wait:2.0 expect:left>13 expect:won=0"
 
+# Boomerang can be cleared directly, but the ringed star needs its own launch.
+run "skip recall" level-7.scene \
+    "wait:0.3 place:hero=-2.443,-0.889 wait:0.4 place:hero=2.302,0.838 wait:0.4 key:Space wait:0.2 hold:A wait:0.5 release:A key:Space wait:5.52 expect:won=1 expect:stars=2 expect:launches=1"
+run "bank recall" level-7.scene \
+    "wait:0.3 place:hero=2.302,0.838 wait:0.4 key:Space wait:0.2 hold:D wait:1.5 release:D key:Space wait:1.18 expect:won=0 expect:stars=1 expect:falls=0 expect:launches=1"
+
 # Every level, finished with every star (written by tools/level.py).
 source "$here/tests/solutions.sh"
 
