@@ -106,6 +106,12 @@ script Hero {
     var ship: Entity = null;
     var flame: Entity = null;
     var buttons_held: Map<String, bool> = [:];
+    // The touch stick, eased so a thumb's jitter never shows (see `stick`).
+    var thumb: Vec2 = Vec2(0.0, 0.0);
+    var thumb_at: number = -1.0;
+    // Whether a finger has touched the screen, so the hints can talk about
+    // the stick rather than keys.
+    var touched: bool = false;
     // A battery Pip is carrying to a dead launcher, and the friends Pip has
     // picked up, shown riding along.
     var carrying: bool = false;
@@ -130,8 +136,7 @@ script Hero {
         this.burst = World.find("Burst");
         // Found once, as the HUD finds its own: a name looked up later can
         // find a switched-off button of a level played earlier.
-        for name in ["Left Button", "Right Button", "Less Button", "More Button",
-            "Jump Button", "Out Button"] {
+        for name in ["Tap Zone", "Out Button"] {
             this.ui[name] = World.find(name);
         }
         this.planets = World.with_tag("planet");
@@ -438,6 +443,20 @@ script Hero {
     fn board(pad: Entity) {
         this.launcher = pad;
         this.aim = 0.0;
+        // Each time Pip boards, the launcher starts from its own power again,
+        // as the aim starts straight up.
+        Launcher.on(pad).strength = Launcher.on(pad).power;
+        this.thumb = Vec2(0.0, 0.0);
+        if this.touched {
+            if this.recall != null && Launcher.on(pad).turns {
+                say("Ringed stars return your rocket to the pad", 3.0);
+            } else if !Launcher.on(pad).turns {
+                say("This one cannot turn. Stick up and down for power, tap right to launch", 3.0);
+            } else {
+                say("Stick to aim, up and down for power, tap right to launch", 3.0);
+            }
+            return;
+        }
         this.mode = Mode.Aim;
         Launcher.on(pad).aiming = true;
         World.set_active(this.look, false);
@@ -946,22 +965,43 @@ script Hero {
     }
 
     fn read_move() -> number {
-        var move = Input.axis("A", "D") + Input.axis("ArrowLeft", "ArrowRight");
-        if Ui.is_held(button("Left Button")) { move -= 1.0; }
-        if Ui.is_held(button("Right Button")) { move += 1.0; }
-        return clamp(move, -1.0, 1.0);
+        let move = Input.axis("A", "D") + Input.axis("ArrowLeft", "ArrowRight");
+        if move != 0.0 { return clamp(move, -1.0, 1.0); }
+        let x = stick().x;
+        if this.mode == Mode.Aim { return fine(x); }
+        return x;
     }
 
     fn read_power() -> number {
-        var push = Input.axis("Q", "E");
-        if Ui.is_held(button("Less Button")) { push -= 1.0; }
-        if Ui.is_held(button("More Button")) { push += 1.0; }
-        return clamp(push, -1.0, 1.0);
+        let push = Input.axis("Q", "E");
+        if push != 0.0 { return clamp(push, -1.0, 1.0); }
+        return fine(stick().y);
     }
 
     fn read_go() -> bool {
         return Input.just_pressed("Space") || Input.just_pressed("W")
-            || Input.just_pressed("ArrowUp") || pressed("Jump Button");
+            || Input.just_pressed("ArrowUp") || pressed("Tap Zone");
+    }
+
+    // The touch stick, up positive, eased towards the thumb over a few
+    // frames so it glides rather than twitches. Read once a frame. On a
+    // launcher, a push mostly sideways only aims and one mostly up or down
+    // only sets the power, so setting one never nudges the other.
+    fn stick() -> Vec2 {
+        if this.thumb_at == this.anim { return this.thumb; }
+        this.thumb_at = this.anim;
+        if Touch.count > 0.0 { this.touched = true; }
+        var want = Vec2(0.0, 0.0);
+        if stick_held() { want = Vec2(Stick.x, -Stick.y); }
+        if this.mode == Mode.Aim {
+            if abs(want.x) > abs(want.y) * STICK_LOCK { want = Vec2(want.x, 0.0); }
+            else if abs(want.y) > abs(want.x) * STICK_LOCK { want = Vec2(0.0, want.y); }
+        }
+        let ease = 1.0 - exp(-STICK_EASE * max(this.last_dt, 0.001));
+        this.thumb = this.thumb + (want - this.thumb) * ease;
+        if want.x == 0.0 && abs(this.thumb.x) < 0.02 { this.thumb = Vec2(0.0, this.thumb.y); }
+        if want.y == 0.0 && abs(this.thumb.y) < 0.02 { this.thumb = Vec2(this.thumb.x, 0.0); }
+        return this.thumb;
     }
 
     fn button(name: String) -> Entity {
@@ -1087,6 +1127,23 @@ fn can_launch_from(planet: Entity) -> bool {
         if l.planet == planet && !l.used { return true; }
     }
     return false;
+}
+
+// How quickly the eased stick follows the thumb, a second; and how much more
+// one way than the other a push on a launcher must be to count as only that.
+const STICK_EASE: number = 18.0;
+const STICK_LOCK: number = 1.6;
+
+// Whether a thumb is on the touch stick. It is the left of the screen: a
+// thumb on the right taps instead.
+shared fn stick_held() -> bool {
+    return Stick.held && Stick.anchor.x < 0.0;
+}
+
+// A stick's push, shaped for fine work: a small push moves slowly, so an aim
+// or power can be set to a hair, and a full push still moves at full speed.
+shared fn fine(v: number) -> number {
+    return v * (0.3 + 0.7 * v * v);
 }
 
 // Whether a launcher's power can be set.

@@ -85,9 +85,14 @@ try {
       await touch('touchEnd', []);
       await page.waitForTimeout(2500);
       level = await canvas.screenshot({ path: `${out}/${name}-level.png` });
-      // Centre of the portrait right pad in ui/hud.weave.
-      const [rx, ry] = [box.x + box.width * 0.34, box.y + box.height - box.width * 0.14];
-      await touch('touchStart', [{ x: rx, y: ry, id: 2 }]);
+      // The left half of the screen is the stick: land a thumb there and
+      // drag it right to walk.
+      const [sx, sy] = [box.x + box.width * 0.25, box.y + box.height * 0.8];
+      await touch('touchStart', [{ x: sx, y: sy, id: 2 }]);
+      for (let i = 1; i <= 6; i++) {
+        await touch('touchMove', [{ x: sx + i * 25, y: sy, id: 2 }]);
+        await page.waitForTimeout(16);
+      }
       await page.waitForTimeout(900);
       await touch('touchEnd', []);
     } else {
