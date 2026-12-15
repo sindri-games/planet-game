@@ -79,6 +79,9 @@ script Hero {
     var shark_from: Vec2 = Vec2(0.0, 0.0);
     var outcome_label: Entity = null;
     var shot_hint: String = "";
+    // What the camera keeps in view on a level too big to show whole: where
+    // the shown path ends while aiming, and the rocket while it flies.
+    var camera_at: Vec2 = Vec2(0.0, 0.0);
     var preview_shark: Vec2 = Vec2(0.0, 0.0);
     var source: Entity = null;
     var flown: number = 0.0;
@@ -550,6 +553,7 @@ script Hero {
             }
         }
         for i in shown..this.dots.length { World.set_active(this.dots[i], false); }
+        this.camera_at = f.pos;
         if result.end == ShotEnd.Flying {
             hide_ghosts();
             World.set_active(this.end_land, false);
@@ -690,6 +694,7 @@ script Hero {
                 Camera.impact(0.15);
             }
             this.flown += FLIGHT_STEP;
+            this.camera_at = this.flight.pos;
             // The world's clock runs with the rocket.
             Game.time = this.flight.t;
             let p = this.flight.pos;
@@ -697,6 +702,7 @@ script Hero {
                 World.set_active(star, false);
                 this.taken.push(star);
                 Game.stars += 1.0;
+                note_star(star);
                 Audio.play("audio/star.wav", 0.45);
             }
             // A clock is kept even if the flight then fails: the time is banked.
@@ -920,6 +926,7 @@ script Hero {
         for star in World.within_radius("star", Vec3(pos.x, pos.y, 0.0), STAR_REACH) {
             World.set_active(star, false);
             Game.stars += 1.0;
+            note_star(star);
             Audio.play("audio/star.wav", 0.45);
             Camera.impact(0.15);
         }

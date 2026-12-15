@@ -530,7 +530,7 @@ def solve(n, level):
     return stars, flights
 
 
-def steps_for(level, flights):
+def steps_for(level, flights, extra=0):
     """`sindri play run` steps that finish the level with every star."""
     bodies = level["bodies"]
     steps = ["wait:0.3"]
@@ -631,7 +631,7 @@ def steps_for(level, flights):
         assert clock + spare <= allowed, \
             f"{level['title']}: the solution takes {clock:.1f} s of {allowed} s"
     total = len(level["walk_stars"]) + len(level["space_stars"]) + int("recall" in level)
-    steps += ["expect:won=1", f"expect:stars={total}", "wait:1.5", "shot"]
+    steps += ["expect:won=1", f"expect:stars={total + extra}", "wait:1.5", "shot"]
     if level["id"] in (4, 68, 67):
         next_level = LEVELS[[l["id"] for l in LEVELS].index(level["id"]) + 1]["id"]
         steps += ["key:N", "wait:0.3", f"expect:scene=level-{next_level}.scene"]
@@ -745,7 +745,8 @@ def hud(s, n, level):
     `ui.weave`'s; the values here are a plain fallback."""
     s.add("hud", "Hud", hud=script("scripts/hud.decay", "Hud", level=float(n + 1),
                                     label=level["label"], title=level["title"],
-                                    hint=level["hint"], rush=float(level.get("rush", 0))))
+                                    hint=level["hint"], rush=float(level.get("rush", 0)),
+                                    **({"routes": True} if level.get("routes") else {})))
     s.add("top-panel", "Top Panel", transform(0, 0.855, 0, 0.7, 0.21), classes=["top-card"],
           panel=panel("cabin", 110, .38),
           layout={"sindri.ui.layout": {"direction": "column", "spacing": 0.0,
@@ -892,6 +893,7 @@ def level_scene(n, level):
                         overview_x=round((min_x + max_x) / 2, 3),
                         overview_y=round((min_y + max_y) / 2, 3),
                         **({"homecoming": True} if level.get("homecoming") else {}),
+                        **({"roam_size": ROAM_SIZE} if level.get("big") else {}),
                         # Tall levels leave room above and below for the interface.
                         overview_size=round(max(max_x - min_x + 3.0,
                                                 (max_y - min_y) * 1.3 + 2.0), 3)))
@@ -1068,6 +1070,15 @@ def level_scene(n, level):
                   look=shape("polygon", (.16, 1., .98), layer=7, count=3.0))
     for i, (x, y) in enumerate(stars):
         star(s, f"star-space-{i}", x, y)
+    # A big level may have other routes home, each with stars of its own on
+    # it: no one run gets every star.
+    for j, route in enumerate(level.get("routes", [])):
+        more, _ = solve(n, route_level(level, route))
+        for i, (x, y) in enumerate(more):
+            star(s, f"star-route-{j}-{i}", x, y)
+        for i, w in enumerate(route.get("walk_stars", [])):
+            (x, y), _ = on_surface(bodies[w[0]], w[1], star_height(w))
+            star(s, f"star-route-{j}-walk-{i}", x, y)
     for i, (k, fraction) in enumerate(level.get("clocks", [])):
         path = flights[k][0]
         x, y = path[int(len(path) * fraction)]
@@ -1145,6 +1156,8 @@ SCENERY = [
      (HOME, 9.3, -1.5, 0.6), (GREY, -9.2, -1.2, 0.7)],
     [(BLUE, 0, -11.5, 6.5), (ORANGE, -7.6, 4.4, 1.0), (GREEN, 7.8, 4.5, 1.2),
      (GREY, 9.2, -1.3, 0.5), (HOME, -9.3, -1.4, 0.7)],
+    [(PURPLE, 0, -11.5, 6.5), (HOME, 9.0, 4.8, 0.6), (BLUE, -8.4, 4.0, 0.7),
+     (TEAL, 6.6, 2.6, 0.45), (ORANGE, -9.4, -1.6, 0.5), (GREY, 9.4, -1.5, 0.4)],
 ]
 assert len(SCENERY) == len(WORLDS)
 
@@ -1247,6 +1260,7 @@ def title_scene():
     return s
 
 
+ROAM_SIZE = 26.0     # the most a big level's camera shows while aiming or flying
 THRUST_OFFSET = 1.5  # how far a launcher starts from the power its solution needs
 THRUST_SLACK = 1.5   # how far past that either way its power can still be set
 
@@ -1283,11 +1297,54 @@ def with_thrust(level):
     if not pushes:
         return level
     level = dict(level, designed=level["launchers"])
-    solution = []
-    for step in level.get("solution", []):
-        li, frames, push = tuple(step) + (0,) * (3 - len(step))
-        solution.append((li, frames, pushes.get(li, push)))
-    return dict(level, launchers=launchers, solution=solution)
+    def pushed(solution):
+        out = []
+        for step in solution:
+            li, frames, push = tuple(step) + (0,) * (3 - len(step))
+            out.append((li, frames, pushes.get(li, push)))
+        return out
+
+    routes = [dict(r, solution=pushed(r["solution"])) for r in level.get("routes", [])]
+    return dict(level, launchers=launchers, solution=pushed(level.get("solution", [])),
+                **({"routes": routes} if routes else {}))
+
+
+def route_level(level, route):
+    """The level as one of its other `routes` plays it: its own launches,
+    flips and space stars, and no walk stars, recall or clocks of the main
+    solution's."""
+    out = dict(level, solution=route["solution"], space_stars=route["space_stars"],
+               walk_stars=route.get("walk_stars", []), flips=route.get("flips", []),
+               rings=route.get("rings", {}))
+    for key in ("recall", "clocks", "routes"):
+        out.pop(key, None)
+    return out
+
+
+def crossed(n, runs, k):
+    """How many of the other routes' space stars run `k` flies through on the
+    way. Routes may share a stretch of flight, and a star on it is picked up
+    by both; one only nearly on a path would make the count a matter of luck."""
+    if len(runs) < 2:
+        return 0
+    paths = [q for path, _, _ in runs[k][1] for q in path]
+    count = 0
+    for j, (run, _, _) in enumerate(runs):
+        if j == k:
+            continue
+        for x, y in solve(n, run)[0]:
+            near = min(math.hypot(px - x, py - y) for px, py in paths)
+            assert not flight.STAR_REACH * 0.8 <= near <= flight.STAR_REACH * 1.2, \
+                f"level {n + 1}: a star of route {j + 1} is too near route {k + 1}'s path to be sure"
+            count += near < flight.STAR_REACH * 0.8
+        # Pip lands where a rocket does; a walk star of another route there
+        # would be picked up too.
+        for w in run.get("walk_stars", []):
+            (x, y), _ = on_surface(run["bodies"][w[0]], w[1], star_height(w))
+            for path, _, _ in runs[k][1]:
+                assert math.hypot(path[-1][0] - x, path[-1][1] - y) > 2.0, \
+                    f"level {n + 1}: route {k + 1} lands on a walk star of route {j + 1}"
+    return count
 
 
 def main():
@@ -1298,8 +1355,13 @@ def main():
         n = level["id"] - 1
         s, flights = level_scene(n, level)
         s.write(ROOT / f"level-{n + 1}.scene")
-        tests.append(f'run "level {n + 1}: {level["title"]}" level-{n + 1}.scene \\')
-        tests.append(f'    "{steps_for(level, flights)}"')
+        runs = [(level, flights, f"level {n + 1}: {level['title']}")]
+        for j, route in enumerate(level.get("routes", [])):
+            other = route_level(level, route)
+            runs.append((other, solve(n, other)[1], f"level {n + 1}: {level['title']}, route {j + 2}"))
+        for k, (run, run_flights, name) in enumerate(runs):
+            tests.append(f'run "{name}" level-{n + 1}.scene \\')
+            tests.append(f'    "{steps_for(run, run_flights, crossed(n, runs, k))}"')
         print(f"level-{n + 1}.scene: {level['title']}, {len(s.entities)} entities")
     (ROOT / "tests" / "solutions.sh").write_text("\n".join(tests) + "\n")
     print("title.scene and tests/solutions.sh")

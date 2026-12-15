@@ -6941,7 +6941,7 @@
    "name": "Page Dot 1",
    "transform_3d": {
     "position": [
-     -0.275,
+     -0.3,
      -0.47,
      0
     ],
@@ -6982,7 +6982,7 @@
    "name": "Page Dot 1 On",
    "transform_3d": {
     "position": [
-     -0.275,
+     -0.3,
      -0.47,
      0
     ],
@@ -10885,7 +10885,7 @@
    "name": "Page Dot 2",
    "transform_3d": {
     "position": [
-     -0.225,
+     -0.25,
      -0.47,
      0
     ],
@@ -10926,7 +10926,7 @@
    "name": "Page Dot 2 On",
    "transform_3d": {
     "position": [
-     -0.225,
+     -0.25,
      -0.47,
      0
     ],
@@ -14118,7 +14118,7 @@
    "name": "Page Dot 3",
    "transform_3d": {
     "position": [
-     -0.175,
+     -0.2,
      -0.47,
      0
     ],
@@ -14159,7 +14159,7 @@
    "name": "Page Dot 3 On",
    "transform_3d": {
     "position": [
-     -0.175,
+     -0.2,
      -0.47,
      0
     ],
@@ -17181,7 +17181,7 @@
    "name": "Page Dot 4",
    "transform_3d": {
     "position": [
-     -0.125,
+     -0.15,
      -0.47,
      0
     ],
@@ -17222,7 +17222,7 @@
    "name": "Page Dot 4 On",
    "transform_3d": {
     "position": [
-     -0.125,
+     -0.15,
      -0.47,
      0
     ],
@@ -20004,7 +20004,7 @@
    "name": "Page Dot 5",
    "transform_3d": {
     "position": [
-     -0.075,
+     -0.1,
      -0.47,
      0
     ],
@@ -20045,7 +20045,7 @@
    "name": "Page Dot 5 On",
    "transform_3d": {
     "position": [
-     -0.075,
+     -0.1,
      -0.47,
      0
     ],
@@ -21864,7 +21864,7 @@
    "name": "Page Dot 6",
    "transform_3d": {
     "position": [
-     -0.025,
+     -0.05,
      -0.47,
      0
     ],
@@ -21905,7 +21905,7 @@
    "name": "Page Dot 6 On",
    "transform_3d": {
     "position": [
-     -0.025,
+     -0.05,
      -0.47,
      0
     ],
@@ -23428,7 +23428,7 @@
    "name": "Page Dot 7",
    "transform_3d": {
     "position": [
-     0.025,
+     0.0,
      -0.47,
      0
     ],
@@ -23469,7 +23469,7 @@
    "name": "Page Dot 7 On",
    "transform_3d": {
     "position": [
-     0.025,
+     0.0,
      -0.47,
      0
     ],
@@ -25850,7 +25850,7 @@
    "name": "Page Dot 8",
    "transform_3d": {
     "position": [
-     0.075,
+     0.05,
      -0.47,
      0
     ],
@@ -25891,7 +25891,7 @@
    "name": "Page Dot 8 On",
    "transform_3d": {
     "position": [
-     0.075,
+     0.05,
      -0.47,
      0
     ],
@@ -28694,7 +28694,7 @@
    "name": "Page Dot 9",
    "transform_3d": {
     "position": [
-     0.125,
+     0.1,
      -0.47,
      0
     ],
@@ -28735,7 +28735,7 @@
    "name": "Page Dot 9 On",
    "transform_3d": {
     "position": [
-     0.125,
+     0.1,
      -0.47,
      0
     ],
@@ -31333,7 +31333,7 @@
    "name": "Page Dot 10",
    "transform_3d": {
     "position": [
-     0.175,
+     0.15,
      -0.47,
      0
     ],
@@ -31374,7 +31374,7 @@
    "name": "Page Dot 10 On",
    "transform_3d": {
     "position": [
-     0.175,
+     0.15,
      -0.47,
      0
     ],
@@ -33867,7 +33867,7 @@
    "name": "Page Dot 11",
    "transform_3d": {
     "position": [
-     0.225,
+     0.2,
      -0.47,
      0
     ],
@@ -33908,7 +33908,7 @@
    "name": "Page Dot 11 On",
    "transform_3d": {
     "position": [
-     0.225,
+     0.2,
      -0.47,
      0
     ],
@@ -36436,7 +36436,7 @@
    "name": "Page Dot 12",
    "transform_3d": {
     "position": [
-     0.275,
+     0.25,
      -0.47,
      0
     ],
@@ -36477,7 +36477,7 @@
    "name": "Page Dot 12 On",
    "transform_3d": {
     "position": [
-     0.275,
+     0.25,
      -0.47,
      0
     ],
@@ -36500,6 +36500,1899 @@
       0.3185,
       0.6921,
       1.0,
+      1.0
+     ],
+     "layer": 111,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot-on"
+     ]
+    }
+   }
+  },
+  {
+   "id": "page-13",
+   "name": "Page 13",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.script": {
+     "source": "scripts/hud.decay",
+     "script": "MapPage",
+     "properties": {
+      "first": 70.0,
+      "last": 71.0
+     }
+    }
+   }
+  },
+  {
+   "id": "page-13-space",
+   "name": "Page 13 Space",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     -2.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     90,
+     90,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/dot.png",
+     "layer": -1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/sky.wgsl",
+     "shader_params": [
+      0.9,
+      0.7,
+      0.4,
+      75.6
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "page-13-world-0",
+   "name": "Page 13 World 0",
+   "transform_3d": {
+    "position": [
+     0,
+     -11.5,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     13.0,
+     13.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/dot.png",
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/globe.wgsl",
+     "shader_params": [
+      4,
+      27.1793,
+      0,
+      0
+     ]
+    },
+    "sindri.script": {
+     "source": "scripts/world.decay",
+     "script": "MapHorizon",
+     "properties": {
+      "radius": 6.5
+     }
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "page-13-world-0-atmosphere-1",
+   "name": "Page 13 World 0 Atmosphere",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2,
+     2,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/dot.png",
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/halo.wgsl",
+     "shader_params": [
+      0.4356,
+      0.1764,
+      0.8464,
+      0
+     ]
+    }
+   },
+   "parent": "page-13-world-0"
+  },
+  {
+   "id": "page-13-world-0-gems-2",
+   "name": "Page 13 World 0 gems",
+   "transform_3d": {
+    "position": [
+     0.522,
+     -0.0326,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.72879,
+     0.684737
+    ],
+    "scale": [
+     0.0547,
+     0.0547,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/gems.png",
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "page-13-world-0"
+  },
+  {
+   "id": "page-13-world-0-gems-3",
+   "name": "Page 13 World 0 gems",
+   "transform_3d": {
+    "position": [
+     0.2737,
+     0.4414,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.274035,
+     0.96172
+    ],
+    "scale": [
+     0.0461,
+     0.0461,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/gems.png",
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "page-13-world-0"
+  },
+  {
+   "id": "page-13-world-0-gems-4",
+   "name": "Page 13 World 0 gems",
+   "transform_3d": {
+    "position": [
+     -0.1813,
+     0.4842,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.178139,
+     0.984005
+    ],
+    "scale": [
+     0.0406,
+     0.0406,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/gems.png",
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "page-13-world-0"
+  },
+  {
+   "id": "page-13-world-0-gems-5",
+   "name": "Page 13 World 0 gems",
+   "transform_3d": {
+    "position": [
+     -0.4518,
+     0.2562,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.503354,
+     0.86408
+    ],
+    "scale": [
+     0.046,
+     0.046,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/gems.png",
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "page-13-world-0"
+  },
+  {
+   "id": "page-13-world-0-gems-6",
+   "name": "Page 13 World 0 gems",
+   "transform_3d": {
+    "position": [
+     -0.4782,
+     -0.198,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.831407,
+     0.555665
+    ],
+    "scale": [
+     0.0418,
+     0.0418,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/gems.png",
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "page-13-world-0"
+  },
+  {
+   "id": "page-13-world-0-gems-7",
+   "name": "Page 13 World 0 gems",
+   "transform_3d": {
+    "position": [
+     -0.1086,
+     -0.5111,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.994526,
+     0.10449
+    ],
+    "scale": [
+     0.0536,
+     0.0536,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/gems.png",
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "page-13-world-0"
+  },
+  {
+   "id": "page-13-world-0-gems-8",
+   "name": "Page 13 World 0 gems",
+   "transform_3d": {
+    "position": [
+     0.3334,
+     -0.3958,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.939364,
+     -0.342923
+    ],
+    "scale": [
+     0.0418,
+     0.0418,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/gems.png",
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "page-13-world-0"
+  },
+  {
+   "id": "page-13-world-1",
+   "name": "Page 13 World 1",
+   "transform_3d": {
+    "position": [
+     9.0,
+     4.8,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.2,
+     1.2,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/dot.png",
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/globe.wgsl",
+     "shader_params": [
+      2,
+      7.0104,
+      0,
+      0
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "page-13-world-1-atmosphere-1",
+   "name": "Page 13 World 1 Atmosphere",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2,
+     2,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/dot.png",
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/halo.wgsl",
+     "shader_params": [
+      0.9025,
+      0.1296,
+      0.1764,
+      0
+     ]
+    }
+   },
+   "parent": "page-13-world-1"
+  },
+  {
+   "id": "page-13-world-1-house-2",
+   "name": "Page 13 World 1 house",
+   "transform_3d": {
+    "position": [
+     0.5464,
+     0.0252,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.690647,
+     0.723192
+    ],
+    "scale": [
+     0.112,
+     0.112,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/house.png",
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "page-13-world-1"
+  },
+  {
+   "id": "page-13-world-1-house-3",
+   "name": "Page 13 World 1 house",
+   "transform_3d": {
+    "position": [
+     0.209,
+     0.5154,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.191451,
+     0.981502
+    ],
+    "scale": [
+     0.1337,
+     0.1337,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/house.png",
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "page-13-world-1"
+  },
+  {
+   "id": "page-13-world-1-house-4",
+   "name": "Page 13 World 1 house",
+   "transform_3d": {
+    "position": [
+     -0.4868,
+     0.2846,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.49767,
+     0.867367
+    ],
+    "scale": [
+     0.1521,
+     0.1521,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/house.png",
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "page-13-world-1"
+  },
+  {
+   "id": "page-13-world-1-house-5",
+   "name": "Page 13 World 1 house",
+   "transform_3d": {
+    "position": [
+     -0.4416,
+     -0.3193,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.890486,
+     0.455011
+    ],
+    "scale": [
+     0.1071,
+     0.1071,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/house.png",
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "page-13-world-1"
+  },
+  {
+   "id": "page-13-world-1-house-6",
+   "name": "Page 13 World 1 house",
+   "transform_3d": {
+    "position": [
+     0.2406,
+     -0.5145,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.976174,
+     -0.21699
+    ],
+    "scale": [
+     0.1618,
+     0.1618,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/house.png",
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "parent": "page-13-world-1"
+  },
+  {
+   "id": "page-13-world-2",
+   "name": "Page 13 World 2",
+   "transform_3d": {
+    "position": [
+     -8.4,
+     4.0,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.4,
+     1.4,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/dot.png",
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/globe.wgsl",
+     "shader_params": [
+      3,
+      14.8594,
+      0,
+      0
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "page-13-world-2-atmosphere-1",
+   "name": "Page 13 World 2 Atmosphere",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2,
+     2,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/dot.png",
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/halo.wgsl",
+     "shader_params": [
+      0.2304,
+      0.5184,
+      0.9604,
+      0
+     ]
+    }
+   },
+   "parent": "page-13-world-2"
+  },
+  {
+   "id": "page-13-world-2-rings-2",
+   "name": "Page 13 World 2 Rings",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     -0.174108,
+     0.984727
+    ],
+    "scale": [
+     1.82,
+     0.49,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/dot.png",
+     "layer": 3,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/rings.wgsl",
+     "shader_params": [
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "parent": "page-13-world-2"
+  },
+  {
+   "id": "page-13-world-3",
+   "name": "Page 13 World 3",
+   "transform_3d": {
+    "position": [
+     6.6,
+     2.6,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.9,
+     0.9,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/dot.png",
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/globe.wgsl",
+     "shader_params": [
+      1,
+      63.0967,
+      0,
+      0
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "page-13-world-3-atmosphere-1",
+   "name": "Page 13 World 3 Atmosphere",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2,
+     2,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/dot.png",
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/halo.wgsl",
+     "shader_params": [
+      0.09,
+      0.64,
+      0.5625,
+      0
+     ]
+    }
+   },
+   "parent": "page-13-world-3"
+  },
+  {
+   "id": "page-13-world-4",
+   "name": "Page 13 World 4",
+   "transform_3d": {
+    "position": [
+     -9.4,
+     -1.6,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/dot.png",
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/globe.wgsl",
+     "shader_params": [
+      6,
+      79.7917,
+      0,
+      0
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "page-13-world-4-atmosphere-1",
+   "name": "Page 13 World 4 Atmosphere",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2,
+     2,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/dot.png",
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/halo.wgsl",
+     "shader_params": [
+      0.9604,
+      0.3364,
+      0.0676,
+      0
+     ]
+    }
+   },
+   "parent": "page-13-world-4"
+  },
+  {
+   "id": "page-13-world-5",
+   "name": "Page 13 World 5",
+   "transform_3d": {
+    "position": [
+     9.4,
+     -1.5,
+     0.0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.8,
+     0.8,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/moon.png",
+     "layer": 2,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/globe.wgsl",
+     "shader_params": [
+      7,
+      66.724,
+      0,
+      0
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "page-13-world-5-atmosphere-1",
+   "name": "Page 13 World 5 Atmosphere",
+   "transform_3d": {
+    "position": [
+     0,
+     0,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     2,
+     2,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.sprite": {
+     "texture": "textures/dot.png",
+     "layer": 1,
+     "tint": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "shader": "shaders/halo.wgsl",
+     "shader_params": [
+      0.3844,
+      0.3844,
+      0.49,
+      0
+     ]
+    }
+   },
+   "parent": "page-13-world-5"
+  },
+  {
+   "id": "page-13-number",
+   "name": "Page 13 Number",
+   "transform_3d": {
+    "position": [
+     0,
+     0.53,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "WORLD 13",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.028,
+     "line_height": 0.0336,
+     "anchor": "center",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      0.6
+     ],
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-number"
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "page-13-name",
+   "name": "Page 13 Name",
+   "transform_3d": {
+    "position": [
+     0,
+     0.46,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "FAR OUT",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.06,
+     "line_height": 0.072,
+     "anchor": "center",
+     "color": [
+      0.89,
+      0.6921,
+      0.2633,
+      1.0
+     ],
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "world-name"
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "page-13-path-0",
+   "name": "Page 13 Path 0",
+   "transform_3d": {
+    "position": [
+     0.0,
+     0.045,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.21,
+     0.02,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.2633,
+      0.214,
+      0.6921,
+      0.6
+     ],
+     "layer": 104,
+     "corner_radius": 0.0,
+     "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "path"
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "level-70-here",
+   "name": "Level 70 Here",
+   "transform_3d": {
+    "position": [
+     -0.105,
+     0.045,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.15,
+     0.15,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7106,
+      0.0732,
+      0.95
+     ],
+     "layer": 106,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "level-70",
+   "name": "Level 70",
+   "transform_3d": {
+    "position": [
+     -0.105,
+     0.045,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0752,
+      0.0601,
+      0.0261,
+      1.0
+     ],
+     "layer": 108,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "level-70-number",
+   "name": "Level 70 Number",
+   "transform_3d": {
+    "position": [
+     -0.105,
+     0.051,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "1",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.048,
+     "line_height": 0.0576,
+     "anchor": "center",
+     "color": [
+      0.89,
+      0.6921,
+      0.2633,
+      1.0
+     ],
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "level-70-stars",
+   "name": "Level 70 Stars",
+   "transform_3d": {
+    "position": [
+     -0.105,
+     0.006,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.022,
+     "line_height": 0.0264,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "level-70-lock",
+   "name": "Level 70 Lock",
+   "transform_3d": {
+    "position": [
+     -0.105,
+     0.045,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0019,
+      0.0049,
+      0.0301,
+      0.78
+     ],
+     "layer": 116,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "level-70-info",
+   "name": "Level 70 Info",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.33,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "13-1  The Long Haul",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.045,
+     "line_height": 0.054,
+     "anchor": "center",
+     "color": [
+      0.89,
+      0.6921,
+      0.2633,
+      1.0
+     ],
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "level-71-here",
+   "name": "Level 71 Here",
+   "transform_3d": {
+    "position": [
+     0.105,
+     0.045,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.15,
+     0.15,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      0.7106,
+      0.0732,
+      0.95
+     ],
+     "layer": 106,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-here"
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "level-71",
+   "name": "Level 71",
+   "transform_3d": {
+    "position": [
+     0.105,
+     0.045,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0752,
+      0.0601,
+      0.0261,
+      1.0
+     ],
+     "layer": 108,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "sindri.ui.button": {
+     "label": ""
+    },
+    "weave.style": {
+     "classes": [
+      "stop"
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "level-71-number",
+   "name": "Level 71 Number",
+   "transform_3d": {
+    "position": [
+     0.105,
+     0.051,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "2",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.048,
+     "line_height": 0.0576,
+     "anchor": "center",
+     "color": [
+      0.89,
+      0.6921,
+      0.2633,
+      1.0
+     ],
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-number"
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "level-71-stars",
+   "name": "Level 71 Stars",
+   "transform_3d": {
+    "position": [
+     0.105,
+     0.006,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.022,
+     "line_height": 0.0264,
+     "anchor": "center",
+     "color": [
+      1.0,
+      0.7106,
+      0.0732,
+      1.0
+     ],
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-stars"
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "level-71-lock",
+   "name": "Level 71 Lock",
+   "transform_3d": {
+    "position": [
+     0.105,
+     0.045,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.125,
+     0.125,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.0019,
+      0.0049,
+      0.0301,
+      0.78
+     ],
+     "layer": 116,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "stop-lock"
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "level-71-info",
+   "name": "Level 71 Info",
+   "transform_3d": {
+    "position": [
+     0,
+     -0.33,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.text": {
+     "text": "13-2  Crossroads",
+     "font": "fonts/ChakraPetch-Bold.ttf",
+     "font_size": 0.045,
+     "line_height": 0.054,
+     "anchor": "center",
+     "color": [
+      0.89,
+      0.6921,
+      0.2633,
+      1.0
+     ],
+     "layer": 121,
+     "line_align": "center",
+     "shadow": {
+      "offset": [
+       0.0,
+       -0.004
+      ],
+      "color": [
+       0,
+       0,
+       0,
+       0.55
+      ],
+      "softness": 0.004
+     }
+    },
+    "weave.style": {
+     "classes": [
+      "stop-info"
+     ]
+    }
+   },
+   "parent": "page-13"
+  },
+  {
+   "id": "page-dot-13",
+   "name": "Page Dot 13",
+   "transform_3d": {
+    "position": [
+     0.3,
+     -0.47,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.022,
+     0.022,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      1.0,
+      1.0,
+      1.0,
+      0.3
+     ],
+     "layer": 110,
+     "corner_radius": 0.5,
+     "anchor": "center"
+    },
+    "weave.style": {
+     "classes": [
+      "dot"
+     ]
+    }
+   }
+  },
+  {
+   "id": "page-dot-13-on",
+   "name": "Page Dot 13 On",
+   "transform_3d": {
+    "position": [
+     0.3,
+     -0.47,
+     0
+    ],
+    "rotation": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "scale": [
+     0.034,
+     0.034,
+     1.0
+    ]
+   },
+   "components": {
+    "sindri.ui.shape": {
+     "kind": "rect",
+     "fill": [
+      0.89,
+      0.6921,
+      0.2633,
       1.0
      ],
      "layer": 111,
